@@ -31,7 +31,7 @@ Under the ticket, on a phone and a desk. Paper one step duller than the ticket (
   - The row on the ticket has a tint (`--sel-card`), no green and no underline.
   - A done row: no time, name in the soft ink, a small Done stamp where the length was.
   - The running row isn't drawn on the sheet while its block runs.
-- **Between rows:** a hatched band and "8 min break", or "11 min break, then 26 min free" when the next row is pinned later.
+- **Between rows:** a hatched band and "8 min break". Time left free before a pinned row isn't written out (the tape's "Free" means a top-up that cost nothing); the pinned time on the next row shows it.
 - **The open row:** the last row, a field ("What's first?" when the sheet is empty, else "And then…"). Typing, commas, Enter, pasting a list and the names under it are spec 012's and 017's parser and words, unchanged. Under it, one sentence each:
   - "**From Friday**, 45 min of Orgo problem set 4, 20 min of BIO 180 ch. 7 and 5 min of Email Prof. Ruiz." (yesterday's sittings not taken). "From Friday" puts them all in at once; each name puts in one.
   - "Your big ones, History paper and Lit review." (open big ones not already in the sheet).
@@ -41,7 +41,7 @@ Under the ticket, on a phone and a desk. Paper one step duller than the ticket (
 ### Times
 
 - A sitting's pencilled time follows from the day's start, each length and the break between rounds (`breakBetween`). The start is the later of "Starting around" and now; while a block runs, the end of the running deal and its break.
-- Pressing a time opens eight choices, 15 minutes apart, from half an hour before the pencilled time (never before the row could start), with "Later times" to move on two hours and, on a pinned row, "No set time". The chosen one carries the app's picker mark (double green rule, no fill).
+- Pressing a time opens eight choices, 15 minutes apart, from half an hour before the pencilled time (never before the row could start), with "Later times" to move on two hours and, on a pinned row, "No set time". The choices are printed words in four columns, like the length picker's; the chosen one is green and underlined.
 - A pinned time is bold ink; pencilled ones are the soft ink. Rows after a pin flow from it. A pin earlier than the row can start is kept, and the row starts when it can.
 - "Starting around" offers the same eight choices from now.
 
