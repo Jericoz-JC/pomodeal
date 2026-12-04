@@ -23,12 +23,11 @@ const STATES = ["start", "intercept", "running", "focus", "heads-up", "boundary"
   "split-ai-consent", "split-ai-filled",
   // spec 008: weekly check-in
   "checkin", "checkin-cards",
-  // spec 017: tonight is one line. One plain deal; a big one seated; the open end pressed; three things at rest; a
-  // name of the rest, the ticket's own name and a length pressed; the first one running, and the sheet raised
-  // mid-block; one done with the next on the ticket; the done sheet ("Next up?"); six things; typed coursework;
-  // the phone's tape with what's to come above "now"
-  "then-one", "then-bigone", "then-open", "then-several", "then-name", "then-ticket-name", "then-size", "then-running", "then-running-add",
-  "then-midnight", "then-done", "then-six", "then-lectures", "then-several-tape", "then-running-tape"];
+  // spec 018: the day sheet. Rows at rest; empty, with yesterday's leftovers and the big ones; a length, a time and
+  // "Starting around" pressed; the ticket's own name; typing in the open row; the first row running, with the sheet
+  // under the dial; its done sheet; one done with the next on the ticket; six rows; the phone's tape
+  "sheet", "sheet-empty", "sheet-size", "sheet-time", "sheet-from", "sheet-ticket-name", "sheet-typing", "sheet-running",
+  "sheet-done", "sheet-next", "sheet-six", "sheet-tape"];
 // ONLY=a,b limits a run to some states (quick review loops); WIDTH=375 checks the narrowest phone; HEIGHT=1400 sees a long screen whole
 const only = process.env.ONLY ? process.env.ONLY.split(",") : null;
 const WIDTH = Number(process.env.WIDTH) || 390;

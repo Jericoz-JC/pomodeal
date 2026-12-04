@@ -88,13 +88,13 @@
   :root:not([data-theme="light"]) {
     --paper: #111513; --slot: #070A08; --slot-edge: rgba(226, 231, 224, .22); --btn: #63B48A; --on-btn: #101613; --card: #343C36; --stub: #1E2420; --chip: #3A423D; --ink: #E2E7E0; --soft: #A4AFA6; --rule: #505B54; --track: #3A423D; --edge: #87938A; --edge-half: rgba(135, 147, 138, .6);
     --sheet: #252B27; --track-ink: 10%; --tape: #262C28; --scrim: rgba(8, 10, 9, .72); --hi: rgba(226, 231, 224, .1); --lift: rgba(0, 0, 0, .55);
-    --deal: #63B48A; --die: #327C58; --on-die: #E2E7E0; --die-rule: #63B48A; --on-deal: #101613; --deal-tint: rgba(99, 180, 138, .08); --break-base: #8D9A91; --break-stripe: rgba(42, 48, 44, .5); --wait: color-mix(in srgb, var(--ink) 60%, transparent); --wait-edge: color-mix(in srgb, var(--ink) 60%, transparent); --sel: #2F4A3A; --sel-card: #34503F; --sel-ink: var(--ink); --term-edge: transparent; --weekask-fill: var(--sheet); --weekask-edge: transparent; --gone: #DE9480; --deal-ink: #78C59C; color-scheme: dark;
+    --deal: #63B48A; --die: #327C58; --on-die: #E2E7E0; --die-rule: #63B48A; --on-deal: #101613; --deal-tint: rgba(99, 180, 138, .08); --break-base: #8D9A91; --break-stripe: rgba(42, 48, 44, .5); --wait: color-mix(in srgb, var(--ink) 60%, transparent); --wait-edge: color-mix(in srgb, var(--ink) 60%, transparent); --sel: #2F4A3A; --sel-card: #34503F; --sel-ink: var(--ink); --term-edge: transparent; --weekask-fill: var(--sheet); --weekask-edge: transparent; --gone: #DE9480; --deal-ink: #78C59C; --sheetpaper: #222824; --pencil: #8D978F; --hair: #424B45; --row-on: #38443C; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --paper: #111513; --slot: #070A08; --slot-edge: rgba(226, 231, 224, .22); --btn: #63B48A; --on-btn: #101613; --card: #343C36; --stub: #1E2420; --chip: #3A423D; --ink: #E2E7E0; --soft: #A4AFA6; --rule: #505B54; --track: #3A423D; --edge: #87938A; --edge-half: rgba(135, 147, 138, .6);
   --sheet: #252B27; --track-ink: 10%; --tape: #262C28; --scrim: rgba(8, 10, 9, .72); --hi: rgba(226, 231, 224, .1); --lift: rgba(0, 0, 0, .55);
-  --deal: #63B48A; --die: #327C58; --on-die: #E2E7E0; --die-rule: #63B48A; --on-deal: #101613; --deal-tint: rgba(99, 180, 138, .08); --break-base: #8D9A91; --break-stripe: rgba(42, 48, 44, .5); --wait: color-mix(in srgb, var(--ink) 60%, transparent); --wait-edge: color-mix(in srgb, var(--ink) 60%, transparent); --sel: #2F4A3A; --sel-card: #34503F; --sel-ink: var(--ink); --term-edge: transparent; --weekask-fill: var(--sheet); --weekask-edge: transparent; --gone: #DE9480; --deal-ink: #78C59C; color-scheme: dark;
+  --deal: #63B48A; --die: #327C58; --on-die: #E2E7E0; --die-rule: #63B48A; --on-deal: #101613; --deal-tint: rgba(99, 180, 138, .08); --break-base: #8D9A91; --break-stripe: rgba(42, 48, 44, .5); --wait: color-mix(in srgb, var(--ink) 60%, transparent); --wait-edge: color-mix(in srgb, var(--ink) 60%, transparent); --sel: #2F4A3A; --sel-card: #34503F; --sel-ink: var(--ink); --term-edge: transparent; --weekask-fill: var(--sheet); --weekask-edge: transparent; --gone: #DE9480; --deal-ink: #78C59C; --sheetpaper: #222824; --pencil: #8D978F; --hair: #424B45; --row-on: #38443C; color-scheme: dark;
 }
 /* Chris, after spec 011: pale paper on a black desk glared. At night the lamp is off: the paper dims with the room and
    stays the brightest surface by a small step (desk < stub < sheet < paper < tape), the ink turns light, and one dulled
@@ -1030,28 +1030,71 @@ button.stubcard:hover { background: linear-gradient(var(--deal-tint), var(--deal
 .primary#shake.pressed::before { -webkit-mask: var(--noise) 0 0 / 120px 60px; mask: var(--noise) 0 0 / 120px 60px; }
 #ticket .stampbox { display: none; }
 
-/* ---------- spec 017: tonight is one line ----------
-   The rest of tonight is written on the ticket as the deal's sentence carried on, a step smaller: "After that, 45 min
-   of Orgo problem set 4 and 20 min of BIO 180 ch. 7. And you're done around 9:42pm." What is typed at the open end
-   closes into underlined words at each comma. The same paragraph is on the sheet raised over a running block. */
-.sentence.after { font-size: 1.25rem; line-height: 1.45; text-wrap: pretty; }
-/* on a phone each thing has a line of its own */
-.sentence.after .item::before { content: "\A"; white-space: pre; }
-.sentence.after .tok { font-size: 1.2em; text-decoration-thickness: .055em; text-underline-offset: .2em; }
-.sentence.after .nsz { white-space: nowrap; }
-/* words past six: in the cursor, or waiting at the end of the paragraph, they are plain and quiet, not things */
-.nightin.over { color: var(--soft); font-weight: 400; padding-left: 0; }
-.sentence.after .over { font: inherit; font-size: 1.2em; font-weight: 400; line-height: 1.2; color: var(--soft); background: none; border: none; padding: 0; margin: 0; text-align: left; cursor: text; }
-/* the cursor waits on the last thing's line; what is typed there drops to a line of its own when it doesn't fit */
-.sentence.after .item:has(> .nightin:not(:placeholder-shown)) { white-space: normal; }
-/* the empty cursor at the open end is a place to write: a short baseline in the underline's green, the same width
-   focused or not, so nothing shifts under a press */
-.nightin[size="1"] { min-width: 0; width: 5ch; padding: 0; border-bottom: .085em solid var(--deal); }
-.nightin { font: inherit; font-size: 1.2em; font-weight: 700; line-height: 1.2; color: var(--ink); background: none; border: none; border-radius: 0; padding: 0 2px; margin: 0; max-width: 100%; min-width: 2ch; outline: none; caret-color: var(--deal); vertical-align: baseline; }
-.nightin:focus-visible { outline: none; }
-/* the close carries the finishing time in the sentence, a little heavier than the words around it */
-.sentence.after .at { color: var(--ink); font-weight: 800; font-size: 1.2em; white-space: nowrap; }
-.sentence.after .at small { font-size: .6em; font-weight: 700; margin-left: 1px; }
+/* ---------- spec 018: the day sheet ----------
+   Paper one step duller than the ticket, under it: a row per thing, its pencilled time on the left, its length at the
+   right edge. The row on the ticket is tinted. A break between rows is a hatched band, as on the dial. */
+:root { --sheetpaper: #F5F7F1; --pencil: #6C766F; --hair: #DCE2D8; --row-on: #E3EBE2;
+  --hatch: repeating-linear-gradient(135deg, color-mix(in srgb, var(--break-base) 22%, transparent) 0 3px, color-mix(in srgb, var(--break-base) 75%, transparent) 3px 4.5px); }
+.sheetwrap { filter: drop-shadow(0 1px 0 var(--rule)) drop-shadow(0 6px 10px color-mix(in srgb, var(--lift) 60%, transparent)); }
+.sheetwrap.flat { filter: none; }
+.daysheet { background: var(--sheetpaper); border-radius: 3px; padding: 16px 14px 22px; box-shadow: inset 0 1px 0 var(--hi); }
+.daysheet.compact { background: var(--stub); padding-top: 12px; }
+.dshead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.dshead h2 { font-family: var(--font-head); font-stretch: var(--wd-display); font-weight: 800; font-size: 1.75rem; line-height: 1; }
+.dshead .from { font-size: 1rem; color: var(--soft); }
+.dshead .stok { font-family: var(--font-head); font-stretch: var(--wd-act); font-weight: 650; font-size: 1.0625rem; color: var(--ink); }
+.dshead .stok small, .daysheet .stm small, .daysheet .doneat small, .tpick .chip small { font-family: var(--font-body); font-stretch: normal; font-weight: 400; font-size: .8125rem; margin-left: 1px; }
+.daysheet .doneat { font-family: var(--font-head); font-stretch: var(--wd-display); font-weight: 800; font-size: 1.5rem; color: var(--ink); }
+.srows { list-style: none; margin: 0; padding: 0; }
+.srow { display: grid; grid-template-columns: 0 64px minmax(0, 1fr) auto 0; align-items: center; min-height: 54px; border-bottom: 1px solid var(--hair); }
+.srow[data-srow] { cursor: pointer; }
+.srow.sel { background: var(--row-on); }
+.srow .grip, .srow .sout { visibility: hidden; overflow: hidden; }
+.srow button { background: none; border: none; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.daysheet .stm { align-self: stretch; display: flex; align-items: center; font-family: var(--font-head); font-stretch: var(--wd-act); font-weight: 450; font-size: .9375rem; color: var(--pencil); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.srow .stm.pin { color: var(--ink); font-weight: 700; }
+.srow .snm { min-width: 0; padding: 8px 12px 8px 0; display: flex; flex-direction: column; }
+.srow .sname { font-family: var(--font-head); font-stretch: var(--wd-display); font-weight: 760; font-size: 1.1875rem; line-height: 1.15; }
+.srow .ssw { font-size: .875rem; color: var(--soft); line-height: 1.3; margin-top: 2px; }
+.srow .sln { font-family: var(--font-head); font-stretch: var(--wd-act); font-weight: 650; font-size: .9375rem; white-space: nowrap; justify-self: end; padding: 8px 0 8px 6px; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.srow.done .sname { color: var(--soft); cursor: default; }
+.srow.done { cursor: default; }
+.srow .sdone { position: relative; display: inline-block; font-size: .9375rem; padding: 2px 7px; --tilt: -4deg; }
+.sgap { display: grid; grid-template-columns: 0 64px minmax(0, 1fr); align-items: center; height: 22px; }
+.sgap .in { grid-column: 3; display: flex; align-items: center; gap: 8px; font-size: .75rem; color: var(--pencil); white-space: nowrap; }
+.sgap .band { height: 10px; max-width: 36px; border-radius: 2px; background: var(--hatch); flex: none; }
+.spick { padding: 10px 0 12px; border-bottom: 1px solid var(--hair); }
+.spick .picker { margin: 0; }
+/* the times read like the lengths: printed words, the chosen one green and underlined */
+.tpick .tgrid { display: grid; grid-template-columns: repeat(4, max-content); justify-content: start; gap: 0 clamp(14px, 4vw, 26px); }
+.tpick .chip, .tpick .chip[aria-checked="true"] { display: inline-block; min-height: 40px; padding: 4px 0; border: none; border-radius: 0; background: none; font-family: var(--font-head); font-stretch: var(--wd-display); font-weight: 750; font-size: 1.0625rem; color: var(--soft); white-space: nowrap; }
+.tpick .chip[aria-checked="true"] { color: var(--deal-ink, var(--deal)); text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .2em; text-decoration-skip-ink: none; }
+@media (hover: hover) { .tpick .chip:not([aria-checked="true"]):hover { background: none; color: var(--ink); } }
+.tpick .pklinks { margin-top: 6px; }
+.saddrow { display: grid; grid-template-columns: 0 64px minmax(0, 1fr); align-items: center; padding-top: 10px; }
+.sadd { width: 100%; border: none; border-radius: 0; background: none; outline: none; font-family: var(--font-head); font-stretch: var(--wd-display); font-weight: 760; font-size: 1.1875rem; color: var(--ink); padding: 8px 0; border-bottom: 1.5px dashed var(--rule); caret-color: var(--deal); }
+.sadd::placeholder { color: var(--pencil); font-weight: 500; }
+.sadd:focus { border-bottom-color: var(--deal); }
+.sadd.over { color: var(--soft); font-weight: 400; }
+.ssugg { margin: 12px 0 0 64px; display: flex; flex-direction: column; gap: 6px; font-size: .9375rem; color: var(--soft); }
+.ssugg[hidden] { display: none; }
+.ssugg button { background: none; border: none; padding: 2px 0; font: inherit; color: var(--ink); cursor: pointer; }
+.ssugg .all { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+.ssugg .add small { font-size: .875rem; color: var(--soft); }
+.ssugg .sn { font-family: var(--font-head); font-stretch: var(--wd-act); font-weight: 650; font-size: 1rem; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+@media (hover: hover) { .ssugg button:hover .sn, .ssugg .all:hover, .srow .sln:hover { text-decoration-color: var(--deal); } .srow[data-srow]:hover { background: color-mix(in srgb, var(--chip) 35%, transparent); } .srow.sel:hover { background: var(--row-on); } }
+.dsfoot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-top: 18px; padding-top: 10px; border-top: 2px solid var(--ink); font-size: 1rem; color: var(--soft); }
+.dsfoot b:not(.doneat) { font-family: var(--font-head); font-stretch: var(--wd-act); font-weight: 750; color: var(--ink); font-size: 1.125rem; }
+.daysheet.compact .stm.pin { font-weight: 450; color: var(--soft); }
+.daysheet.compact .sln { text-decoration: none; }
+.daysheet.compact .srow { min-height: 46px; }
+.daysheet.compact .sgap { height: 16px; }
+.daysheet.compact .dshead h2 { font-size: 1.5rem; }
+/* dragging a row by its grip: it lifts, a green mark shows where it lands */
+.srows { position: relative; }
+.srow.lift { position: relative; z-index: 5; background: var(--sheetpaper); box-shadow: 0 14px 22px -8px var(--lift), 0 0 0 1.5px var(--edge-half); }
+.srows.dragging, .srows.dragging .grip { cursor: grabbing; }
+.smark { position: absolute; left: 0; right: 0; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--deal); z-index: 6; pointer-events: none; }
 /* under a name's field: the ways out of tonight sit on the field's left edge, as the ticket's quiet links do */
 .pklinks { flex-basis: 100%; display: flex; flex-wrap: wrap; column-gap: 2px; margin: -4px 0 -8px -12px; }
 .pklinks .textbtn { min-height: 40px; padding-block: 8px; align-self: auto; }
@@ -1071,46 +1114,6 @@ button.stubcard:hover { background: linear-gradient(var(--deal-tint), var(--deal
 /* the quiet links under the ticket, one row */
 .under { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 6px; margin-block: -6px -8px; }
 .under .textbtn { align-self: auto; }
-/* the unprinted top of the tape: tonight's sittings, lengths where the times go, one faint ink but the next one */
-.tocome { display: flex; flex-direction: column; }
-.nightstrip { display: flex; gap: 0; height: 14px; margin: 2px 0 6px; -webkit-mask: var(--zig2); mask: var(--zig2); }
-.nightstrip .ns { display: block; min-width: 4px; border-radius: 0; }
-/* spec 014: the roll in miniature: outlined paper lengths, the next one inked, paid ones carry the green foot */
-.nightstrip:not(.named) .ns.f { background: color-mix(in srgb, var(--ink) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 42%, transparent); }
-.nightstrip:not(.named) .ns.f.next { background: var(--tape, var(--card)); box-shadow: inset 0 0 0 1.5px var(--ink); }
-.nightstrip:not(.named) .ns.f.paid { background: var(--deal); box-shadow: none; }
-.nightstrip .ns.f { background: color-mix(in srgb, var(--ink) 70%, transparent); }
-.nightstrip .ns.f.next { background: var(--ink); }
-.nightstrip .ns.f.paid { background: var(--deal); }
-.nightstrip .ns.b { background: repeating-linear-gradient(135deg, var(--break-stripe) 0 1.5px, transparent 1.5px 4px), var(--break-base); opacity: .5; }
-.nightstrip.onticket { margin: 8px 0 0; height: 14px; }
-.nightstrip.onsheet { margin: 2px 0 -6px; height: 14px; }
-@media (min-width: 820px) { .nightstrip.onticket { display: none; } }
-.tocome .nightstrip { height: 7px; margin: 4px 0 8px; }
-.tocome ol { list-style: none; margin: 0; padding: 0; }
-.tocome li { display: grid; grid-template-columns: 5.25em 1fr; padding: 11px 0 10px; border-top: 1.5px dashed var(--edge-half); color: color-mix(in srgb, var(--ink) 52%, transparent); }
-.tocome li b { font-family: var(--font-head); font-stretch: var(--wd-act); font-weight: 600; font-size: 1.0625rem; line-height: 1.2; }
-/* planned: the Done stamp hasn't landed. Its place waits as the deal ticket's empty stamp box does: a dashed outline
-   with the stamp's ghost in it, tilted where the stamp will fall */
-.tocome li { grid-template-columns: 5.25em 1fr auto; }
-.tocome li .wait { align-self: center; position: relative; width: 58px; height: 26px; border: 1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 5px; transform: rotate(-4deg); }
-.tocome li .wait .stamp { position: absolute; inset: 0; font-size: .9375rem; opacity: .16; filter: grayscale(1); --tilt: 0deg; }
-.tocome li .wait .stamp::before { display: none; }
-.tocome li.next .wait { border-color: var(--wait-edge); }
-.tocome li.next .wait .stamp { opacity: .34; }
-.tocome li .nm { font-family: var(--font-head); font-stretch: var(--wd-display); font-weight: 750; font-size: 1.25rem; line-height: 1.15; }
-.tocome li em { display: block; font-style: normal; font-size: .9375rem; line-height: 1.35; margin-top: 2px; }
-.tocome li.next { color: var(--ink); }
-.tocome li.next em { color: var(--soft); }
-/* the "now" line: a solid rule with "now" in the time column, where the next sitting meets what has printed */
-.tocome .nowline { margin: 4px 0 -16px; display: flex; align-items: center; gap: 10px; }
-.tocome .nowline > b { order: 0; font-family: var(--font-head); font-stretch: var(--wd-display); font-weight: 750; font-size: 1.25rem; line-height: 1; }
-.tocome .nowline::after { content: ""; order: 1; flex: 1; height: 2px; background: color-mix(in srgb, var(--ink) 78%, transparent); }
-.tocome .nowline span { order: 2; font-family: var(--font-head); font-stretch: var(--wd-act); font-weight: 600; font-size: .9375rem; color: var(--soft); }
-.tocome .nowline span b { font-stretch: var(--wd-display); font-weight: 750; font-size: 1.0625rem; color: var(--ink); font-variant-numeric: tabular-nums; }
-.tocome li:first-child { border-top: 1px solid var(--edge-half); }
-@media (max-width: 819.98px) { .tocome + .stubs > li:first-child { border-top: none; } }
-.tocome .nowline span b small { font-family: var(--font-body); font-weight: 400; font-stretch: normal; font-size: .8125rem; margin-left: 1px; }
 .stub.perf .hint { margin-top: 6px; }
 
 /* ---------- the room on paper ----------
@@ -1225,7 +1228,6 @@ button.stubcard:hover { background: linear-gradient(var(--deal-tint), var(--deal
   .term .pad .stamp { font-size: 1.875rem; }
   @keyframes sheet-out { to { transform: translateY(12px); opacity: 0; } }
 }
-.roll { display: none; }
 /* names you already use, as words under the open end and under the ticket's own name; one press takes one */
 .nightadd { display: flex; flex-wrap: wrap; column-gap: 20px; margin-top: -4px; }
 .picker .nightadd { flex-basis: 100%; margin-top: -2px; }
@@ -1233,48 +1235,25 @@ button.stubcard:hover { background: linear-gradient(var(--deal-tint), var(--deal
 .nightadd .add { display: inline; padding: 6px 0; background: none; border: none; border-radius: 0; cursor: pointer; font-family: var(--font-head); font-stretch: var(--wd-display); font-weight: 750; font-size: 1.125rem; line-height: 1.2; color: color-mix(in srgb, var(--ink) 74%, transparent); text-decoration: underline solid color-mix(in srgb, var(--ink) 34%, transparent); text-decoration-skip-ink: none; text-decoration-thickness: 1px; text-underline-offset: .24em; }
 .nightadd .add .num { font: inherit; }
 @media (hover: hover) { .nightadd .add:hover { color: var(--ink); text-decoration-color: var(--deal); } }
-/* ---------- spec 014: the desk is three objects ----------
-   The ticket (the hero, at the top of the stage), the tape (hanging at the right), and the roll along the front edge:
-   what's still to come, to scale, across the whole desk. Nothing in this block reaches a phone. */
+/* ---------- the desk: the ticket and its day ----------
+   The ticket (the hero, at the top of the stage) with the day's sheet under it, and the tape hanging at the right
+   (spec 018 retires spec 014's roll). Nothing in this block reaches a phone. */
 @media (min-width: 820px) {
-  /* the roll is on the desk only while tonight holds more than the ticket; the rest of the desk makes room for it */
   /* one line across the desk: the ticket and the tape start at the same height (--tapetop) */
-  :root { --rollh: 90px; --rollall: 0px; --tapetop: calc(50px + var(--stagetop) + clamp(8px, 3.5vh, 40px)); }
-  body:has(#roll:not([hidden])) { --rollall: calc(var(--rollh) + 112px); }
-  .desk { grid-template-areas: "stage tape" "roll roll"; grid-template-rows: 1fr auto; }
+  :root { --tapetop: calc(50px + var(--stagetop) + clamp(8px, 3.5vh, 40px)); }
   main:not(:has(> .runwrap)) { min-height: 0; padding-top: var(--tapetop); padding-bottom: 36px; }
   .tapeside { margin-top: var(--tapetop); max-height: calc(100vh - var(--tapetop) - 80px); max-height: calc(100dvh - var(--tapetop) - 80px); }
   body.live .tapeside { margin-top: max(56px, var(--tapetop)); max-height: calc(100dvh - max(56px, var(--tapetop)) - 40px); }
-  /* the tape ends above the roll, torn where it ends */
-  /* one rhythm by constant gaps: the roll sits a step under the longer of the stage and the tape; it sticks to the
-     window's foot only when the desk runs taller than the window */
-  body:has(#roll:not([hidden])) .desk { grid-template-rows: auto auto; align-content: start; }
-  body:has(#roll:not([hidden])) main:not(:has(> .runwrap)) { padding-bottom: 6px; gap: 22px; align-self: stretch; }
-  body:has(#roll:not([hidden])) main:not(:has(> .runwrap)) > .rows:last-child { margin-top: auto; }
-  body:has(#roll:not([hidden])) .roll { --rollpad: 34px; }
-  body:has(#roll:not([hidden])) .tapeside { max-height: calc(100vh - var(--rollall) - var(--tapetop) - 84px); max-height: calc(100dvh - var(--rollall) - var(--tapetop) - 84px); }
-  body.live:has(#roll:not([hidden])) .tapeside { max-height: calc(100dvh - var(--rollall) - max(56px, var(--tapetop)) - 60px); }
-  /* what's to come lies on the desk now; the tape is only what has printed */
-  .tape .tocome, .nightstrip.onticket { display: none; }
-
   /* the quiet lines under the ticket start on its text edge, one edge instead of a centred column */
   .under { justify-content: flex-start; margin-left: -12px; }
   .ticketwrap + .bigchip { align-self: flex-start; margin-left: 0; }
-  /* a desk ticket is wide: the rest of tonight runs on as a paragraph, a step under the deal */
-  :is(.ticket, .sheet) .sentence.after { font-size: 1.5rem; line-height: 1.5; }
-  :is(.ticket, .sheet) .sentence.after .item::before { content: none; }
-  /* running text, not a list: a thing may break after its length, so six things fill their lines like a sentence */
-  :is(.ticket, .sheet) .sentence.after .item.nowrap { white-space: normal; }
   /* the hero: a ticket at desk scale, lying on the pad it was torn from */
-  /* its vertical rhythm is tight (padding, the serial's line, the gaps between the paragraph's parts), not its type:
-     three things at rest and the whole roll fit a 900 px window (spec 017 round 1) */
   .ticket .body { padding: 22px 30px 26px 36px; gap: 16px; }
   .tickethead { min-height: 30px; }
-  /* C7: the stamp keeps its height on the stub, level with the deal, however long the paragraph grows */
+  /* C7: the stamp keeps its height on the stub, level with the deal */
   .ticket .stub, .ticket .stub.perf { justify-content: flex-start; padding-top: var(--stamptop, 64px); }
   /* under the ticket: a pointer needs less height than a thumb */
   .under .textbtn { min-height: 36px; padding-block: 6px; }
-  body:has(#roll:not([hidden])) main:not(:has(> .runwrap)) { gap: 16px; }
   .ticketwrap { filter: drop-shadow(0 1px 0 var(--rule)) drop-shadow(0 2px 1px color-mix(in srgb, var(--ink) 8%, transparent)) drop-shadow(0 22px 30px var(--lift)); }
   .ticketwrap.peek::before { display: block; transform: translate(7px, 9px) rotate(.5deg); }
   @media (min-width: 1200px) {
@@ -1283,10 +1262,7 @@ button.stubcard:hover { background: linear-gradient(var(--deal-tint), var(--deal
     .ticket .startw { font-size: 1.125rem; }
   }
   #night-picker[role="radiogroup"] .chip { font-size: 1.375rem !important; }
-  /* as many columns as the ticket's body holds, so no length reaches under the DEAL stub at any desk width */
   #night-picker[role="radiogroup"] { grid-template-columns: repeat(auto-fill, minmax(5.9rem, 1fr)); column-gap: 12px; }
-
-  /* a sheet does the talking: the roll waits under it */
   /* a small desk (a laptop split, a tablet on its side): the stub narrows so the sentence keeps its measure */
   @media (max-width: 1199px) {
     .ticket { grid-template-columns: minmax(0, 1fr) 208px; }
@@ -1294,7 +1270,6 @@ button.stubcard:hover { background: linear-gradient(var(--deal-tint), var(--deal
     .ticket .stub, .ticket .stub.perf { padding: 52px 16px 20px 20px; }
     .ticket .stub .primary#shake { font-size: 2.25rem; min-width: 0; width: 100%; min-height: 86px; padding-inline: 10px; }
     .sentence { font-size: 1.875rem; }
-    :is(.ticket, .sheet) .sentence.after { font-size: 1.375rem; line-height: 1.45; }
     #night-picker[role="radiogroup"] .chip { font-size: 1.1875rem !important; }
     #night-picker[role="radiogroup"] { grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); }
     #night-picker[role="radiogroup"] .chip svg { display: none; }
@@ -1302,110 +1277,48 @@ button.stubcard:hover { background: linear-gradient(var(--deal-tint), var(--deal
   }
   .nightadd .add { font-size: 1.375rem; }
 
-  /* the roll */
-  /* the roll's own paper starts at its caption: the clear strip above it neither hides nor takes a press meant for the stage */
-  .roll { --rollpad: 26px; grid-area: roll; display: block; position: sticky; bottom: 0; z-index: 3; margin-inline: -8px; padding: var(--rollpad) 8px 16px; background: linear-gradient(transparent calc(var(--rollpad) - 14px), var(--paper) var(--rollpad)); pointer-events: none; }
-  .roll > * { pointer-events: auto; }
-  .roll[hidden] { display: none; }
-  .rhead { display: flex; min-height: 2rem; align-items: flex-end; margin: 0 0 10px; font-size: 1rem; line-height: 1; color: var(--soft); }
-  .rhead .rh { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; min-width: min(100%, 25rem); white-space: nowrap; }
-  .rhead .at b { font-family: var(--font-head); font-stretch: var(--wd-display); font-weight: 800; font-size: 1.75rem; line-height: .8; color: var(--ink); margin-left: 6px; font-variant-numeric: tabular-nums; }
-  .rhead .at b small { font-size: .55em; font-weight: 700; margin-left: 2px; }
-  /* printed, the roll is paper a step under the ticket: the ticket stays the brightest thing on the desk */
-  .roll { --rollp: color-mix(in srgb, var(--tape) 55%, var(--paper)); }
-  /* dark: printed paper a clear step above the desk, the next sitting a step above that (under the ticket) */
-  :root[data-theme="dark"] .rband .rest.tail { outline-color: color-mix(in srgb, var(--ink) 52%, transparent); }
-  :root[data-theme="dark"] .roll { --rollp: var(--tape); --rollnext: var(--card); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rband .rest.tail { outline-color: color-mix(in srgb, var(--ink) 52%, transparent); } :root:not([data-theme="light"]) .roll { --rollp: var(--tape); --rollnext: var(--card); } }
+  /* spec 018: the sheet at desk scale, with a grip to drag by and "Not today" at the row's end */
+  .daysheet { padding: 22px 28px 26px; }
+  .dshead { padding-bottom: 14px; }
+  .dshead h2 { font-size: 2.25rem; }
+  .srow { grid-template-columns: 22px 92px minmax(0, 1fr) 112px 104px; min-height: 58px; }
+  .srow .grip, .srow .sout { visibility: visible; overflow: visible; }
+  .srow[data-srow] .grip { align-self: stretch; cursor: grab; opacity: 0; touch-action: none; background: radial-gradient(circle, var(--pencil) 1.3px, transparent 1.7px) 4px 50% / 6px 6px; background-repeat: repeat-y; background-size: 6px 6px; mask: linear-gradient(#000 0 0) center / 12px 18px no-repeat; -webkit-mask: linear-gradient(#000 0 0) center / 12px 18px no-repeat; }
+  .srow .sout { justify-self: end; opacity: 0; }
+  .srow .sout .textbtn { min-height: 36px; padding: 6px 0; font-size: .875rem; }
+  .srow:is(:hover, .sel, :focus-within) .sout, .srow:hover .grip { opacity: 1; }
+  .daysheet .stm { font-size: 1.0625rem; }
+  .srow .sname { font-size: 1.375rem; }
+  .srow .ssw { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .srow .sln { font-size: 1.0625rem; }
+  .sgap, .saddrow { grid-template-columns: 22px 92px minmax(0, 1fr); }
+  .sgap { height: 24px; }
+  .sgap .in { font-size: .8125rem; gap: 10px; }
+  .sgap .band { max-width: none; }
+  .sadd { font-size: 1.375rem; }
+  .ssugg { margin-left: 114px; }
+  .spick { padding-left: 114px; padding-right: 104px; }
+  .tpick .tgrid { column-gap: 32px; }
+  .tpick .chip, .tpick .chip[aria-checked="true"] { font-size: 1.25rem; }
+  .daysheet.compact { padding-top: 14px; }
+  .daysheet.compact .dshead h2 { font-size: 1.75rem; }
+  .daysheet.compact .srow { min-height: 48px; }
+  .daysheet.compact .sname { font-size: 1.1875rem; }
+  main:has(> .runwrap) > .sheetwrap { grid-column: 1 / -1; }
+
   /* a decision sheet does the talking: the clock it ends steps off the desk instead of peeking over the paper */
   body.sheeted #view .runticket { visibility: hidden; }
-  .rband { display: flex; align-items: stretch; height: var(--rollh); border-radius: 3px; box-shadow: 0 1px 0 var(--rule), 0 9px 16px -6px var(--lift); }
-  .rs { position: relative; display: block; min-width: 0; margin: 0; border: none; border-radius: 0; font: inherit; text-align: left; }
-  .rs:first-child { border-radius: 3px 0 0 3px; }
-  .rs.f { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; container-type: inline-size; overflow: hidden; padding: 14px 14px 0 18px; background: var(--rollp); color: var(--ink); }
-  .rs.f em { color: var(--soft); }
-  /* the next sitting, and the one being paid, are the full sheet */
-  .rs.f:is(.next, .run) { background: var(--rollnext, var(--tape)); }
-  /* torn between sittings: a perforation at the head of each panel */
-  .rs.f::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: radial-gradient(circle, var(--edge) 1.2px, transparent 1.7px) -3px 0 / 6px 9px repeat-y; opacity: .7; }
-  .rs.f:first-child::before { display: none; }
-  .rs .nm { display: block; font-family: var(--font-head); font-stretch: var(--wd-display); font-weight: 750; font-size: 1.3125rem; line-height: 1.12; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rs em { display: block; margin-top: 4px; font-style: normal; font-size: .9375rem; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: inherit; }
-  .rs.f:is(.next, .run) em { color: var(--soft); }
-  /* a break: the same paper, hatched */
-  .rs.b { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 26%, transparent) 0 1.5px, transparent 1.5px 6px), var(--stub); }
-  .rs.b.paid { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--deal) 60%, transparent) 0 1.5px, transparent 1.5px 6px), var(--stub); }
-  /* the stamp's place waits bottom right, as on the deal ticket; landed, it is the green Done */
-  .rs .landed { position: absolute; right: 14px; top: 11px; width: 62px; height: 27px; transform: rotate(-4deg); }
-  .rs .landed .stamp { position: absolute; inset: -2px -3px; font-size: 1.0625rem; letter-spacing: .04em; --tilt: 0deg; }
-  .rs.paid .nm { color: var(--soft); }
-  @container (max-width: 190px) { .rs .landed { right: 10px; top: 9px; width: 50px; height: 22px; } .rs .landed .stamp { font-size: .8125rem; } }
-  @container (max-width: 96px) { .rs .landed, .rs em { display: none; } .rs .nm { font-size: .875rem; white-space: normal; margin: -4px -6px 0 -8px; } }
-  /* time being paid is wet ink: a solid green foot runs along the sitting as the dial pays it; a paid sitting keeps it */
-  .rs .ink { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: var(--deal); transform-origin: 0 50%; transform: scaleX(var(--paid, 1)); will-change: transform; pointer-events: none; }
-  .rs.paid .ink { will-change: auto; }
-  .rs.b.run { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 1.5px, transparent 1.5px 6px), var(--stub); }
-  /* a length still to come is pressed for its choices and dragged to move it; the one whose choices are open is ringed */
-  button.rs.f { cursor: pointer; }
-  .rs.f.on { box-shadow: inset 0 0 0 2px var(--deal); }
-  /* the roll's blank tail is unprinted paper in outline: the open end */
-  .rband .rest.tail { margin: 0; padding: 0; border: none; border-radius: 0; background: none; cursor: pointer; outline: 1.5px dashed color-mix(in srgb, var(--ink) 42%, transparent); outline-offset: -1.5px; }
-  @media (hover: hover) { .rband .rest.tail:hover { outline-color: var(--wait-edge); } }
-  /* on a stage taller than the window the roll lies in the page after it, so it never covers a control */
-  .roll.flow { position: static; }
-  /* a break with a name (the deal's own: Reels, TikTok) says it on a scrap of desk */
-  .rs.b .bl { position: absolute; top: 10px; left: 6px; max-width: calc(100% - 12px); padding: 3px 6px 4px; background: var(--paper); border-radius: 2px; font-family: var(--font-head); font-stretch: var(--wd-act); font-size: .875rem; line-height: 1.15; color: var(--soft); overflow: hidden; }
-  .rs.b .bl :is(b, em) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-style: normal; }
-  .rs.b .bl b { font-stretch: var(--wd-display); font-weight: 750; font-size: 1.0625rem; color: var(--ink); }
-  /* the roll's far end is torn at round half-holes, like every paper end on the desk */
-  .rs.end { -webkit-mask: var(--zig); mask: var(--zig); }
-  .rband > .rs:first-child:not(.end) { --zigl: linear-gradient(#000 0 0) right / calc(100% - 3px) 100% no-repeat, radial-gradient(circle at 0 50%, #0000 2.5px, #000 3.2px) left 0 top 2px / 3px 10px repeat-y; -webkit-mask: var(--zigl); mask: var(--zigl); }
-  /* room for more: the rest of the span, left as bare desk */
-  .rband .rest { min-width: 0; }
-  /* dragging a length along the roll: it lifts off the desk, a green mark shows where it lands */
-  .rband { position: relative; }
-  .rband [data-roll] { cursor: grab; touch-action: pan-y; }
-  .rband.dragging, .rband.dragging [data-roll] { cursor: grabbing; }
-  .rs.lift { z-index: 5; box-shadow: 0 14px 22px -8px var(--lift), 0 0 0 1.5px var(--edge-half); }
-  .rmark { position: absolute; top: -8px; bottom: -8px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--deal); z-index: 6; pointer-events: none; }
-  /* the clock under the roll, in the dial's ticks: every 5 minutes, longer each quarter, the hour named (Chris, Nov 11:
-     where each sitting falls) */
-  .rrule { position: relative; height: 30px; margin-top: 7px; }
-  .rrule i { position: absolute; top: 0; width: 0; height: 4px; border-left: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent); font-style: normal; }
-  .rrule i.q { height: 8px; border-left-color: color-mix(in srgb, var(--ink) 36%, transparent); }
-  .rrule i.hr b { font-weight: 750; font-size: 1.0625rem; color: var(--ink); margin-right: 1px; }
-  .rrule i.hr { height: 12px; border-left-color: color-mix(in srgb, var(--ink) 62%, transparent); padding: 14px 0 0; font-family: var(--font-head); font-stretch: var(--wd-act); font-weight: 700; font-size: 1rem; line-height: 1; color: var(--soft); white-space: nowrap; text-indent: -.45em; }
-
-  /* running: the dial is the one big number; the roll already says what comes next */
-  body:has(#roll:not([hidden])) .runticket .note:not(.go) { display: none; }
-  /* a decision lands over the desk but ends above the roll, which stays lit: the Done stamp lands on it */
-  body:has(#roll:not([hidden])) .scrim { padding-bottom: var(--sheetfoot, calc(var(--rollall) - 38px)); }
   .scrim { align-items: flex-start; padding-top: var(--sheettop, 130px); }
-  /* under a sheet the roll keeps its place and scale but lies lower and quieter: no clock, a shorter band */
-  /* the done sheet over the roll: Done for now and the bonus share one row, so the sheet fits between the tape's line and the roll */
-  body:has(#roll:not([hidden])) .sheet:has(#donenow) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; }
-  body:has(#roll:not([hidden])) .sheet:has(#donenow) > * { grid-column: 1 / -1; }
-  body:has(#roll:not([hidden])) .sheet:has(#donenow) > #donenow:has(+ #more10) { grid-column: 1; }
-  body:has(#roll:not([hidden])) .sheet:has(#donenow) > #more10 { grid-column: 2; align-self: center; margin: 0; }
-  body:has(#roll:not([hidden])) .sheet { padding-block: 22px 16px; max-height: 100%; -webkit-mask: var(--tear-both); mask: var(--tear-both); }
-  /* a short window: the decision needs the height, so the roll steps away under a sheet */
-  @media (max-height: 800px) { body.sheeted .roll { visibility: hidden; } body.sheeted:has(#roll:not([hidden])) .scrim { padding-top: 24px; padding-bottom: 0; } body.sheeted:has(#roll:not([hidden])) .sheet { padding-block: 34px 30px; } }
-  body.sheeted .rhead { visibility: hidden; }
-  body.sheeted .roll { z-index: 21; background: none; }
-  .nightstrip.onsheet { display: none; }
-  /* running: the dial alone on the desk, its name beside it at the same height, the roll under both */
-  main:has(> .runwrap) { min-height: calc(100dvh - var(--rollall) - 78px); grid-template-rows: 1fr auto; padding-bottom: 14px; row-gap: 6px; }
-  body.live main:has(> .runwrap) { min-height: calc(100dvh - var(--rollall) - 96px); }
+  /* running: the dial alone on the desk, its name beside it at the same height */
+  main:has(> .runwrap) { min-height: calc(100dvh - 78px); grid-template-rows: 1fr auto; padding-bottom: 14px; row-gap: 6px; }
+  body.live main:has(> .runwrap) { min-height: calc(100dvh - 96px); }
   .runticket, body.live .runticket { min-height: 0; padding: 8px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: clamp(24px, 4cqw, 56px); }
   .runticket .now { gap: 12px; padding-bottom: 6px; }
   .runticket h1 { font-size: clamp(2.5rem, 6.4cqw, 4rem); line-height: .98; text-wrap: balance; }
   .runticket .startw { font-size: 1.125rem; }
   .runticket .timerwrap { flex: none; }
-  .runticket .dial { width: clamp(220px, min(100dvh - 290px - var(--rollall), 100cqw - 300px), 520px); margin: 0; }
-  @media (max-width: 1100px) { .rs .nm { font-size: 1.125rem; } .rs.f { padding: 11px 10px 0 13px; } .rhead .at b { font-size: 2rem; } }
-  /* a short window: everything a step smaller so the ways out stay above the roll */
-  @media (max-height: 800px) { :root { --rollh: 78px; --rollall: calc(var(--rollh) + 100px); } .roll { --rollpad: 16px; } .rhead .at b { font-size: 2rem; } .rs.f { padding-top: 10px; } .nightadd .add { padding-block: 3px; } .tickethead { min-height: 34px; }
-    :root { --tapetop: calc(50px + var(--stagetop)); } main:not(:has(> .runwrap)) { padding-bottom: 20px; gap: 16px; } }
+  .runticket .dial { width: clamp(220px, min(100dvh - 290px, 100cqw - 300px), 520px); margin: 0; }
+  @media (max-height: 800px) { :root { --tapetop: calc(50px + var(--stagetop)); } main:not(:has(> .runwrap)) { padding-bottom: 20px; gap: 16px; } .tickethead { min-height: 34px; } }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1443,8 +1356,6 @@ button.stubcard:hover { background: linear-gradient(var(--deal-tint), var(--deal
     <aside class="side roomside" id="side-room" aria-label="Your room" hidden></aside>
     <main id="view"></main>
     <aside class="side tapeside" id="side-ledger" aria-label="Today's deals" hidden></aside>
-    <!-- spec 014, desk only: the roll, what's still to come laid along the front edge of the desk, to scale -->
-    <section class="roll" id="roll" aria-label="Still to come" hidden></section>
   </div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="brk-hatch" width="4.2" height="4.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4.2" height="4.2"/><path d="M0 0V4.2"/></pattern></defs></svg>
@@ -1606,7 +1517,7 @@ const TYPE_PHRASE = { writing: "writing", problems: "problems & code", exam: "ex
 const newBig = () => ({ on: false, type: null, gut: null, move: "", edited: false, was: null, namedAt: null });
 /* the big one is named exactly as typed (commas kept), cut to 80 characters counted as the core counts them */
 const bigTitle = () => [...String(deal.task).trim()].slice(0, 80).join("");
-function fresh() { nudged = false; deal = { act: "Reels", breakMin: 10, task: "Reading, BIO 180 ch. 7", focusMin: 8 }; big = newBig(); ledger = []; S = null; sheet = null; picker = null; toast = null; unseen = 0; studied = 0; fromCard = null; panel = null; lastRepay = null; night = null; linePick = null; outNames = []; }
+function fresh() { sheetFrom = null; yesterday = null; nudged = false; deal = { act: "Reels", breakMin: 10, task: "Reading, BIO 180 ch. 7", focusMin: 8 }; big = newBig(); ledger = []; S = null; sheet = null; picker = null; toast = null; unseen = 0; studied = 0; fromCard = null; panel = null; lastRepay = null; night = null; linePick = null; outNames = []; }
 /* mirrors packages/core/src/session.ts. Spec 010: a deal is one sitting, exactly its ticket: the break you chose (if
    any), then one focus block. The next round is a fresh ticket: quick lengths step up one notch, long ones repeat,
    with the break between rounds (5 min, or a quarter of a long block) of the same activity. */
@@ -1884,7 +1795,7 @@ function deskHead() {
 function focusKey(el) {
   if (!el || el === document.body) return null;
   if (el.id && el.id !== "sh") return "#" + el.id;
-  for (const a of ["data-act", "data-set", "data-sug", "data-ci", "data-pick", "data-term", "data-type", "data-gut", "data-done", "data-ltake", "data-reopen", "data-respread", "data-lsize", "data-lname", "data-lsizeset", "data-ladd", "data-tname", "data-roll"]) if (el.hasAttribute(a)) return `[${a}="${el.getAttribute(a)}"]`;
+  for (const a of ["data-act", "data-set", "data-sug", "data-ci", "data-pick", "data-term", "data-type", "data-gut", "data-done", "data-ltake", "data-reopen", "data-respread", "data-lsize", "data-ltime", "data-sname", "data-sout", "data-sat", "data-lsizeset", "data-carry", "data-sbig", "data-tname"]) if (el.hasAttribute(a)) return `[${a}="${el.getAttribute(a)}"]`;
   return null;
 }
 let nextFocus = null;
@@ -1906,7 +1817,6 @@ function render() {
   const tapeHtml = tapeOn ? `<div class="tape">${ledgerView()}</div>${BE ? `<p class="tapefoot">Rooms for your friend group open soon. For now, invite friends from the account button at the top.</p>` : ""}` : "";
   if (sl.dataset.sig !== tapeHtml || document.querySelector(".stubcard.fresh")) { sl.innerHTML = tapeHtml; sl.dataset.sig = tapeHtml; }
   sr.innerHTML = roomOut ? roomView(true) : "";
-  paintRoll(wide);
   /* phone: only the tape's top edge is on the first screen */
   $("#deskhead").innerHTML = wide ? deskHead() : "";
   paintTitle();
@@ -1942,7 +1852,7 @@ function focusPicker() {
    jobs, and All big tasks. While a new big one is being named it is the field alone. */
 function ticketName(name, isBig, naming) {
   const names = naming ? [] : addable(true), all = !naming && (cards().length > 0 || asideKnown());
-  const links = naming ? "" : nameLinks(false, lineRest().length > 0, isBig, all);
+  const links = naming ? "" : nameLinks(!!nightNext(), isBig, all);
   return `<div class="picker" id="deal-picker"><label class="vh" for="task">What you'll work on</label><input class="nightname" id="task" value="${esc(name)}" maxlength="80" autocomplete="off" enterkeyhint="done"><button class="chip" id="taskdone">OK</button>${names.length ? `<div class="nightadd" role="group" aria-label="Names you already use">${names.map((k, i) => `<button class="add" data-tname="${i}">${N(esc(k.name))}</button>`).join("")}</div>` : ""}${links}</div>`;
 }
 function ticket(peek) {
@@ -1977,10 +1887,6 @@ function ticket(peek) {
       <div class="phrase" role="group" aria-labelledby="gutlab"><span class="pw" id="gutlab">Takes about</span>${GUTS.map(m => `<button class="inkchip size" data-gut="${m}" aria-pressed="${big.gut === m}"><span class="ink">${big.gut === m ? CHECK : ""}${gutText(m)}</span><span class="vh">, about ${gutSpoken(m)}</span></button>`).join("")}</div>
       <div class="phrase" role="group" aria-labelledby="typelab"><span class="pw" id="typelab">It's mostly</span>${Object.keys(BIG_TYPES).map(k => `<button class="inkchip kind" data-type="${k}" aria-pressed="${big.type === k}"><span class="ink">${big.type === k ? CHECK : ""}${esc(TYPE_PHRASE[k])}</span></button>`).join("")}</div>
     </div>` : "";
-  /* the rest of the paragraph (spec 017): "After that, …", tonight to scale, and the close with its open end. A new
-     big one being named is its own job: the paragraph comes back when the box is unticked. Tonight to scale steps
-     aside while a field or a picker is open, so DEAL stays in reach on a phone. */
-  const rest = home && !isBig ? `${afterPara()}${lineOn() && !picker && !linePick ? nightStrip(sittingsOf(night), night.taken, "onticket") : ""}${closing()}` : "";
   /* the box shows only while tonight is just the ticket and the ticket holds a plain name */
   const bigChip = home && !fc && !nightNext() ? `<button class="bigchip" id="bigchip" aria-pressed="${big.on}"><span class="cbox" aria-hidden="true">${CHECK}</span>Needs more than one sitting?</button>` : "";
   return `<div class="ticketwrap${peek ? " peek" : ""}"><section class="ticket${isBig ? " big" : ""}" id="ticket" aria-label="${fc ? `Your deal on ${esc(fc.title)}` : isBig ? "Your first sitting" : "Your deal"}">
@@ -1988,7 +1894,6 @@ function ticket(peek) {
       <div class="tickethead"><span class="serial">No. ${serial}</span>${STAMPBOX}</div>
       <p class="sentence">${sentence}</p>
       ${fc ? `${notes}${pk}${links}` : `${pk}${bigRows}`}
-      ${rest}
     </div>
     <div class="stub perf">
       <button class="primary" id="shake">Deal</button>
@@ -2117,37 +2022,15 @@ const sittingsOf = nt => nt ? nt.items.flatMap((it, i) => Array.from({ length: i
 const nightLeft = () => night ? sittingsOf(night).slice(night.taken) : [];
 /* the front of the line: what the ticket holds, and what DEAL takes */
 const nightNext = () => nightLeft()[0] || null;
-/* tonight holds more than the ticket: something after it, or something already done before it */
-const lineOn = () => { if (!night) return false; const all = sittingsOf(night).length, left = all - night.taken; return S ? left > 0 || (S.fromNight != null && all > 1) : left > 0 && all > 1; };
 /* the line as the server stores it (nights.print). A big one that is no longer open stays by its title, unlinked. */
 const cutName = s => [...String(s).trim()].slice(0, 80).join("");
-const nightItems = () => night.items.map(it => ({ title: cutName(it.name) || "Studying", ...(it.taskId && (bigOneCards === null || cardById(it.taskId)) ? { taskId: it.taskId } : {}), sittings: it.n, minutes: it.min }));
+const nightItems = () => night.items.map(it => ({ title: cutName(it.name) || "Studying", ...(it.taskId && (bigOneCards === null || cardById(it.taskId)) ? { taskId: it.taskId } : {}), sittings: it.n, minutes: it.min, ...(it.at != null ? { at: it.at } : {}) }));
 const sizeText = it => it.n > 1 ? `${it.n} × ${it.min} min` : `${it.min} min`;
 const snapSize = m => NIGHT_SIZES.reduce((a, s) => Math.abs(s[0] * s[1] - m) < Math.abs(a[0] * a[1] - m) ? s : a);
 /* the ticket's own deal as an item of the line */
 const ticketItem = () => fromCard ? { name: fromCard.title, n: 1, min: deal.focusMin, taskId: fromCard.id, piece: "" } : { name: String(deal.task), n: 1, min: deal.focusMin, taskId: null, piece: "" };
-/* what comes after the sitting on the ticket (or the one running): one entry per item, in order, each known by its
-   first sitting g. `more` carries on the name before it: "30 min more of History paper". */
-function lineRest() {
-  if (!night) return [];
-  const all = sittingsOf(night), from = night.taken + (S ? 0 : 1), out = [];
-  const mine = S ? S.fromNight === from - 1 : true;
-  all.forEach((s, g) => { if (g < from) return; const e = out[out.length - 1];
-    if (e && e.i === s.i) e.n++; else out.push({ g, i: s.i, n: 1, min: s.min, name: s.name, taskId: s.taskId, more: !out.length && mine && g > 0 && all[g - 1].name === s.name }); });
-  return out;
-}
-/* how many things the line holds, the ticket's (or the running deal's) included. A finished line starts over. */
-const lineCount = () => !night || (!S && !nightLeft().length) ? 1 : night.items.length + (S && S.fromNight == null ? 1 : 0);
-const lineFull = () => lineCount() >= NIGHT_MAX;
-/* when tonight ends, from now: what's left of the block running (or the ticket's break and sitting), then every
-   sitting still to come with the break between rounds before it */
-function lineEndsIn() {
-  let ms, prev;
-  if (S) { prev = focusOf(S).min; ms = remaining() + S.blocks.slice(S.idx + 1).reduce((a, b) => a + b.min, 0) * 60000; }
-  else { prev = deal.focusMin; ms = ((deal.act && !fcDirect() ? deal.breakMin : 0) + prev) * 60000; }
-  nightLeft().slice(S ? 0 : 1).forEach(s => { ms += (breakBetween(prev) + s.min) * 60000; prev = s.min; });
-  return ms;
-}
+/* six things at most, done ones included */
+const lineFull = () => !!night && night.items.length >= NIGHT_MAX;
 /* names you already use: open big ones first (at their next piece's length), then the plain deal's, the line's own, and today's deals on the tape */
 const knownOf = c => { const np = nextPiece(c.id); return { name: c.title, taskId: c.id, min: np ? np.minutes : c.minutes, piece: np ? np.title : "" }; };
 /* plain names taken out of the line this visit ("Not tonight", "Just this one"): each is still one press away at the open end */
@@ -2198,15 +2081,13 @@ function parseItem(raw, taken = []) {
 const namedAs = v => { const t = v.trim().toLowerCase(); return knownNames().find(k => k.name.toLowerCase() === t) || { name: cutName(v) }; };
 
 /* ----- changing the line: each change tidies it and, live, writes it through ----- */
-/* the first thing added makes the ticket's own deal the line's first item (a finished line starts over); while a
-   block runs, the line is what comes after it */
+/* spec 018: the first thing added starts the day's sheet; the ticket then holds its first row */
 function lineBegin() {
-  if (night && (S || nightLeft().length)) return;
-  night = { items: S ? [] : [ticketItem()], taken: 0 };
+  if (!night) night = { items: [], taken: 0 };
 }
-/* a line back to the ticket alone, with nothing done, is no line: home is one deal (spec 017) */
+/* a sheet with nothing in it is no sheet: the day's night is cleared */
 function lineTidy() {
-  if (!night || (night.items.length && (S || night.taken || sittingsOf(night).length > 1))) return false;
+  if (!night || night.items.length) return false;
   settleTicket();
   const kept = night.kept; night = null;
   if (BE && kept) nightWrite(null);
@@ -2229,7 +2110,9 @@ function cutAt(g) {
     if (k < it.n) {
       if (k <= 0) return i;
       if (night.items.length >= NIGHT_MAX) return -1;
-      night.items.splice(i, 1, { ...it, n: k }, { ...it, n: it.n - k });
+      /* a pin stays with the first part */
+      const rest = { ...it, n: it.n - k }; delete rest.at;
+      night.items.splice(i, 1, { ...it, n: k }, rest);
       return i + 1;
     }
     at += it.n;
@@ -2238,23 +2121,16 @@ function cutAt(g) {
 }
 /* a length picked for an entry of the rest */
 function lineSize(g, n, min) { const i = cutAt(g), it = night.items[i]; if (!it) return; it.n = n; it.min = min; lineSave(); }
-/* a name typed over an entry's */
-function lineRename(g, v) {
-  const e = lineRest().find(x => x.g === g); if (!e || !v.trim() || v.trim() === e.name) return;
-  const it = night.items[cutAt(g)]; if (!it) return;
-  const k = namedAs(v); Object.assign(it, { name: k.name, taskId: k.taskId || null, piece: k.piece || "", typed: undefined });
-  lineSave();
-}
 /* Do this first: the entry moves to the front of what's left */
 function lineFirst(g) {
   const a = cutAt(night.taken), i = a < 0 ? -1 : cutAt(g); if (i < 0 || !night.items[i]) return;
   night.items.splice(a, 0, night.items.splice(i, 1)[0]); lineSave();
 }
-/* Not tonight on an entry of the rest: it leaves the line */
+/* Not today on a row: what's still to come of it leaves the sheet; what is done (or running) stays */
 function lineOut(g, waits = true) {
-  const e = lineRest().find(x => x.g === g); if (!e) return null;
-  const it = night.items[e.i]; if (it.n > e.n) it.n -= e.n; else { night.items.splice(e.i, 1); if (waits) noteOut(it); }
-  lineSave(); return e;
+  const r = sheetRows().find(x => x.g === g && x.left > 0); if (!r) return null;
+  if (r.done) r.it.n = r.done; else { night.items.splice(r.i, 1); if (waits) noteOut(r.it); }
+  lineSave(); return r;
 }
 /* every sitting still to come of the items that match leaves the line; what is done (or running) stays */
 function lineDrop(match) {
@@ -2271,11 +2147,6 @@ function lineDrop(match) {
 function lineOutFront() {
   const f = nightNext(); if (!f) return;
   lineDrop(it => it.name === f.name && (it.taskId || null) === (f.taskId || null)); lineSave();
-}
-/* Just this one: the rest leaves the line */
-function lineJust() {
-  const f = nightNext(); if (!f) return;
-  night.items[f.i].n = f.k + 1; night.items.splice(f.i + 1).forEach(noteOut); lineOver = ""; lineSave();
 }
 /* the ticket's own length, picked while it is the front of a line: the front sitting takes it */
 function lineFrontLen(min) {
@@ -2296,7 +2167,7 @@ function putOnTicket(k) {
     if (c) seat(c); else { fromCard = null; deal.task = k.name; }
     return;
   }
-  const later = lineRest().find(e => !e.more && e.name.toLowerCase() === k.name.toLowerCase());
+  const later = sheetLeft().find(r => r.g > night.taken && r.it.name.toLowerCase() === k.name.toLowerCase());
   if (later) { lineFirst(later.g); return; }
   const it = night.items[cutAt(night.taken)]; if (!it) return;
   Object.assign(it, { name: k.name, taskId: k.taskId || null, piece: k.piece || "", typed: undefined });
@@ -2357,10 +2228,9 @@ function lineAddKnown(k) {
   lineBegin();
   const [n, min] = snapSize(k.min || 20); night.items.push({ name: k.name, n, min, taskId: k.taskId || null, piece: k.piece || "" });
   lineSave();
-  lineAdded("", false); say(`${k.name} is in tonight.`);
+  lineAdded("", false); say(`${k.name} is in ${todayName()}.`);
 }
-/* drag on the roll: a length moves among what's left (the ticket's sitting is the first of them at home) */
-function lineUnits() { const f = !S && nightNext(); return [...(f ? [{ g: night.taken, name: f.name }] : []), ...lineRest()]; }
+/* drag on the sheet: a row moves among what's still to come (lineUnits) */
 function lineMove(from, to) {
   const units = lineUnits(), name = units[from] && units[from].name; if (!name) return;
   /* each length becomes its own item, then the items change places */
@@ -2372,9 +2242,8 @@ function lineMove(from, to) {
    over, a thing half typed at the open end); Escape drops it. */
 function closePicks(keep = true) {
   if (keep) {
-    const t = $("#task"), n = $("#lname");
+    const t = $("#task");
     if (picker === "task" && t) nameTicket(t.value);
-    if (linePick && linePick.kind === "name" && n) lineRename(linePick.g, n.value);
     if (linePick && linePick.kind === "end" && linePick.draft.trim()) lineOver = lineTake(linePick.draft + ",");
   } else if (linePick && linePick.kind === "end") lineOver = "";
   picker = null; linePick = null;
@@ -2383,42 +2252,39 @@ function setPicks(p, lp) { closePicks(); picker = p; linePick = lp; }
 /* a pick that points at nothing any more (the line changed under it) closes */
 function settlePicks() {
   if (!linePick) return;
-  if (linePick.kind === "end" ? lineFull() && !linePick.over : !lineRest().some(e => e.g === linePick.g)) linePick = null;
+  if (linePick.kind === "end" ? lineFull() && !linePick.over : linePick.kind !== "from" && !sheetLeft().some(r => r.g === linePick.g)) linePick = null;
 }
 
 /* ----- Stop for now keeps your place (spec 017) -----
-   A deal stopped before its full time gives its sitting back, so the item is still at the front of the line. Live, the
-   server does the same inside the stop and its copy of the line follows. A deal dealt before the line began isn't in
-   it: stopped, it goes to the front of what's left. */
+   A deal stopped before its full time gives its sitting back, so its row is still at the front of what's left. Live,
+   the server does the same inside the stop and its copy of the line follows. Spec 018: a deal that wasn't a row of the
+   sheet doesn't become one. */
 function lineGiveBack() {
   if (!night || dealDone() || (S.bonusOffered && cur().type === "focus")) return;
-  if (S.fromNight != null) { if (night.taken === S.fromNight + 1) night.taken = S.fromNight; return; }
-  if (!nightLeft().length) return;
-  const f = focusOf(S), i = cutAt(night.taken); if (i < 0) return;
-  night.items.splice(i, 0, { name: String(f.label), n: 1, min: oneLen(f.min - (f.added || 0)), taskId: S.taskId || null, piece: "" });
-  lineMend(); if (BE) nightWrite(nightItems());
+  if (S.fromNight != null && night.taken === S.fromNight + 1) night.taken = S.fromNight;
 }
 
 /* ----- live mode: the line is the server's, one per study day (pomodealApp.night) -----
    nightDoc is its last copy; nightDue says a copy is waiting to be shown. A copy never lands on an edit in progress
    (an open field, the cursor, a drag) or while a write of ours is on its way: once that settles, the server's line is
    what shows, so an edit that lost the race is dropped (spec 017). */
-let nightDoc = null, nightSeen = false, nightDue = false, nightWrites = 0, rollDragging = false;
-const lineBusy = () => !!linePick || picker === "task" || rollDragging;
+let nightDoc = null, nightSeen = false, nightDue = false, nightWrites = 0, sheetDragging = false;
+const lineBusy = () => !!linePick || picker === "task" || sheetDragging;
 function nightSync() {
   if (!BE || !nightDue || nightWrites || lineBusy()) return;
   nightDue = false;
   const d = nightDoc, known = d ? knownNames() : [];
   night = d ? { kept: true, taken: d.taken, items: d.items.map(it => {
     const k = it.taskId ? known.find(x => x.taskId === it.taskId) : null;
-    return { name: it.title, n: it.sittings, min: it.minutes, taskId: it.taskId || null, piece: k ? k.piece : "" };
+    return { name: it.title, n: it.sittings, min: it.minutes, taskId: it.taskId || null, piece: k ? k.piece : "", ...(it.at != null ? { at: it.at } : {}) };
   }) } : null;
+  if (d) sheetFrom = d.from ?? null;
 }
 /* the day's first write is a fresh line; later ones keep what is already done (keepTaken). null clears the day's line. */
 function nightWrite(items) {
   nightWrites++;
   const keep = !!(items && night.kept); if (items) night.kept = true;
-  Promise.resolve(items ? BE.printNight(items, keep) : BE.clearNight()).catch(() => false).then(() => {
+  Promise.resolve(items ? BE.printNight(items, keep, sheetFrom ?? undefined) : BE.clearNight()).catch(() => false).then(() => {
     nightWrites--; nightDue = true;
     const a = document.activeElement;
     if (nightWrites || lineBusy() || stamping || tab !== "now" || (a && a.matches("#view input, #view textarea"))) return;
@@ -2431,83 +2297,163 @@ function nightRound(s, nx) {
   return { act: first.type === "break" ? first.label : deal.act || NO_ACT, breakMin: breakBetween(focus.min - (focus.added || 0)), task: c ? c.title : nx.name, focusMin: nx.min };
 }
 
-/* ----- the paragraph ----- */
+/* ---------- spec 018: the day sheet ----------
+   The day is a sheet of rows under the ticket, and the ticket holds the row you're about to do. It is spec 017's line
+   drawn as a table: one row per item, with its pencilled time, its name, its length and "Not today". Pressing a row
+   puts it on the ticket (it moves to the front of what's left); nothing starts until DEAL. While a block runs, the
+   same sheet sits under the dial, quieter, with what comes after it. Times are minutes from the study day's midnight
+   (past 1440 after midnight), worked out as packages/core pencilTimes does. */
 const sizeChip = (e, s) => { const on = e.n === s[0] && e.min === s[1]; return `<button class="chip" role="radio" data-lsizeset="${s[0]}:${s[1]}" aria-checked="${on}">${on ? CHECK : ""}${N(sizeText({ n: s[0], min: s[1] }))}</button>`; };
-/* under a name's field: the ways out of tonight and into a big one's jobs, the same wherever a name is pressed */
-const nameLinks = (first, out, jobs, all) => first || out || jobs || all ? `<div class="pklinks">${out ? `<button class="textbtn" id="lout">Not tonight</button>` : ""}${jobs ? `<button class="textbtn" id="ljobs" aria-haspopup="dialog">Pieces and days</button>` : ""}${first ? `<button class="textbtn" id="lfirst">Do this first</button>` : ""}${all ? `<button class="textbtn" id="allbig" aria-haspopup="dialog">All big tasks</button>` : ""}</div>` : "";
-/* the rest of tonight, on the ticket (or on the sheet while a block runs): "After that, 45 min of Orgo problem set 4
-   and 20 min of BIO 180 ch. 7." Every length and name is a word you can change; the cursor waits at its end. */
-function afterPara() {
-  const rest = lineRest(), p = linePick, end = !!p && p.kind === "end";
-  if (!rest.length && !end && !lineOver) return "";
-  /* each item holds together: "and" stays with its length, the comma or full stop with its name */
-  const phrase = (e, j) => {
-    const last = j === rest.length - 1, stop = end ? "," : last ? "." : j === rest.length - 2 ? "" : ",", size = sizeText(e);
-    return `<span class="nowrap item"><span class="nowrap">${!end && last && j ? "and " : ""}<button class="tok nsz" data-lsize="${e.g}" aria-expanded="${!!p && p.kind === "size" && p.g === e.g}" aria-controls="night-picker" aria-label="${esc(size)}, length, change">${N(esc(size))}</button>${e.more ? " more" : ""}</span> <span class="nowrap">of <button class="tok" data-lname="${e.g}" aria-expanded="${!!p && p.kind === "name" && p.g === e.g}" aria-controls="night-picker" aria-label="${esc(e.name)}, change">${esc(tailOf(e.name))}</button>${stop}</span></span>`;
-  };
-  const body = rest.map(phrase).join(" ");
-  const field = end ? `<label class="vh" for="linein">After that</label><input class="nightin${lineFull() ? " over" : ""}" id="linein" placeholder=" " value="${esc(p.draft)}" size="${p.draft.length + 1}" maxlength="120" autocomplete="off" enterkeyhint="done">` : "";
-  const e = p && !end ? rest.find(x => x.g === p.g) : null;
-  const pk = !e ? "" : p.kind === "size"
-    ? `<div class="picker" id="night-picker" role="radiogroup" aria-label="Length of ${esc(e.name)}">${ALL_LENGTHS.map(m => sizeChip(e, [1, m])).join("")}<div class="longrow">${MULTI_SIZES.map(s => sizeChip(e, s)).join("")}</div></div>`
-    : `<div class="picker" id="night-picker"><label class="vh" for="lname">Name</label><input class="nightname" id="lname" value="${esc(e.name)}" maxlength="80" autocomplete="off" enterkeyhint="done"><button class="chip" id="lnamedone">OK</button>${nameLinks(S ? rest.indexOf(e) > 0 : !e.more, true, !S && !!e.taskId && !!cardById(e.taskId))}</div>`;
-  const list = end && !lineFull() ? addable() : [];
-  /* words that found no room, the cursor closed: pressed, they are back in the cursor */
-  const waits = !end && lineOver ? ` <button class="over" id="lineover" aria-label="${esc(lineOver)}, not in tonight yet, change">${esc(lineOver)}</button>` : "";
-  const names = list.length ? `<div class="nightadd"${p.draft.trim() ? " hidden" : ""} role="group" aria-label="Names you already use">${list.map((k, i) => `<button class="add" data-ladd="${i}">${N(esc(k.name))}</button>`).join("")}</div>` : "";
-  /* the cursor waits on the last item's line; once something is typed it has a line of its own */
-  return `<p class="sentence after">After that, ${end && (p.draft || !rest.length) ? `${body} ${field}` : end ? body.replace(/<\/span>$/, ` ${field}</span>`) : body}${waits}</p>${pk}${names}`;
-}
-/* the close: "And you're done." Its last words are the open end; at six things they are plain. With a rest it
-   carries the finishing time, in the sentence: "And you're done around 9:46pm." */
-function closing() {
-  const end = !!linePick && linePick.kind === "end";
-  const done = lineFull() ? "you’re done" : `<button class="tok" id="openend" aria-expanded="${end}">you’re done</button>`;
-  if (!lineRest().length) return `<p class="sentence after closing">And ${done}.</p>`;
-  const at = N(clockStr(Date.now() + lineEndsIn()).replace(/([ap]m)$/, "<small>$1</small>"));
-  return `<p class="sentence after closing"><span class="nowrap fit">And ${done}</span> <span class="nowrap fit">around <span class="at">${at}</span>.</span></p>`;
-}
-/* the night as a shape, in the dial's language: a solid length per sitting, a hatched one per break between them;
-   sittings already paid are green, the next one full ink. Nothing to press: it is tonight drawn to scale. */
-function nightStrip(list, taken, cls) {
-  if (!list.length) return "";
-  const parts = [];
-  list.forEach((s, i) => {
-    if (i) parts.push(`<i class="ns b" style="flex:${breakBetween(list[i - 1].min)}"></i>`);
-    parts.push(`<i class="ns f${i < taken ? " paid" : i === taken ? " next" : ""}" style="flex:${s.min}"></i>`);
+/* under the ticket's name field: the ways off today and into a big one's jobs */
+const nameLinks = (out, jobs, all) => out || jobs || all ? `<div class="pklinks">${out ? `<button class="textbtn" id="lout">Not today</button>` : ""}${jobs ? `<button class="textbtn" id="ljobs" aria-haspopup="dialog">Pieces and days</button>` : ""}${all ? `<button class="textbtn" id="allbig" aria-haspopup="dialog">All big tasks</button>` : ""}</div>` : "";
+const partOf = s => s.of > 1 ? `part ${s.k + 1} of ${s.of}` : "";
+/* "Starting around", in minutes from the study day's midnight, or null for now. Live it rides on the night. */
+let sheetFrom = null;
+/* yesterday's line ({ dayKey, items, taken }), for the sittings it didn't get to: "From Friday, …" */
+let yesterday = null;
+const NIGHT_LAST_MIN = 28 * 60;
+/* the clock on screen as minutes from the study day's midnight */
+function nowMin() { const d = new Date(Date.now() + DEMO_SHIFT), m = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; return d.getHours() < 4 ? m + 1440 : m; }
+const minClock = m => { const h = Math.floor(m / 60) % 24, mi = Math.round(m % 60); return `${h % 12 || 12}:${String(mi).padStart(2, "0")}${h < 12 ? "am" : "pm"}`; };
+const minHtml = m => { const t = minClock(m); return `${t.slice(0, -2)}<small>${t.slice(-2)}</small>`; };
+const todayName = () => new Date(Date.now() + DEMO_SHIFT - 4 * 3600000).toLocaleDateString([], { weekday: "long" });
+/* one row per item: its first sitting (first), how many are done, the first not taken (g) and how many are left */
+function sheetRows() {
+  if (!night) return [];
+  let first = 0; const out = [];
+  night.items.forEach((it, i) => {
+    const done = Math.max(0, Math.min(it.n, night.taken - first));
+    const running = !!S && S.fromNight != null && S.fromNight >= first && S.fromNight < first + it.n;
+    out.push({ i, it, first, done, g: first + done, left: it.n - done, running });
+    first += it.n;
   });
-  return `<div class="nightstrip${cls ? " " + cls : ""}" aria-hidden="true">${parts.join("")}</div>`;
+  return out;
 }
-/* an item holds together on one line, and so do its two halves ("30 min more" and "of Orgo problem set 4,"); whatever
-   would run past the paper's edge wraps like any sentence: first between the halves, then inside them */
-function fitAfter() {
-  document.querySelectorAll(".sentence.after").forEach(sen => {
-    const fits = [...sen.querySelectorAll(".item, .item > span, .fit")];
-    fits.forEach(el => el.classList.add("nowrap"));
-    const edge = sen.getBoundingClientRect().left + sen.clientWidth + 1;
-    fits.forEach(el => { if ([...el.getClientRects()].some(r => r.right > edge)) el.classList.remove("nowrap"); });
+/* the rows still to come, in order: what pencilTimes lays out */
+const sheetLeft = () => sheetRows().filter(r => r.left > 0);
+/* lengths that can be pressed and moved: everything still to come (the ticket's row is the first of them at home) */
+const lineUnits = () => sheetLeft().map(r => ({ g: r.g, name: r.it.name }));
+/* core pencilTimes: from the start (rounded up to 5), each row starts once the one before it and the break between
+   rounds are done, or at its pin if that is later */
+function pencil(items, startMin) {
+  let cursor = Math.ceil(startMin / 5) * 5; const rows = [];
+  items.forEach((it, i) => {
+    const breakMin = i === 0 ? 0 : breakBetween(items[i - 1].min), ready = cursor + breakMin;
+    const begins = it.at == null ? ready : Math.max(ready, it.at);
+    rows.push({ at: it.at ?? ready, pinned: it.at != null, breakMin, freeMin: begins - ready, ready });
+    cursor = begins + it.n * it.min + (it.n - 1) * breakBetween(it.min);
   });
+  return { rows, endMin: cursor };
 }
-/* the sheet over a running block (spec 017): the same paragraph and cursor, so tonight changes without stopping */
-function openLine(pick) {
-  opener = document.activeElement; picker = null;
-  linePick = pick || (lineFull() && !lineOver ? null : { kind: "end", draft: lineOver, over: lineFull() }); if (linePick && linePick.kind === "end") lineOver = "";
-  sheet = { kind: "line", focusMe: true, openedAt: performance.now() }; render();
+/* where the rows start: after the deal running and its break between rounds; at home, at "Starting around" or now
+   with the ticket's own break first, whichever is later */
+function sheetStart() {
+  const now = nowMin();
+  if (S) return now + (remaining() + S.blocks.slice(S.idx + 1).reduce((a, b) => a + b.min, 0) * 60000) / 60000 + breakBetween(focusOf(S).min);
+  const lead = deal.act && !fcDirect() && nightNext() ? deal.breakMin : 0;
+  return Math.max(sheetFrom ?? 0, now + lead);
 }
-function closeLine(keep = true) { closePicks(keep); closeSheet(); render(); restoreFocus(); }
+const shownFrom = () => Math.max(sheetFrom ?? 0, Math.ceil(nowMin() / 5) * 5);
+function sheetTimes() {
+  const left = sheetLeft();
+  const p = pencil(left.map(r => ({ n: r.left, min: r.it.min, at: r.it.at })), sheetStart());
+  return { left, rows: p.rows, endMin: p.endMin, focus: left.reduce((a, r) => a + r.left * r.it.min, 0), at: g => p.rows[left.findIndex(r => r.g === g)] };
+}
+/* the sittings yesterday didn't get to, one per item, that aren't in today's sheet already */
+function leftovers() {
+  if (!yesterday) return [];
+  const have = (night ? night.items : []).map(it => it.name.toLowerCase()), out = [];
+  let first = 0;
+  yesterday.items.forEach(it => {
+    const left = it.n - Math.max(0, Math.min(it.n, yesterday.taken - first)); first += it.n;
+    if (left > 0 && !have.includes(it.name.toLowerCase()) && !out.some(o => o.name === it.name)) out.push({ name: it.name, n: left, min: it.min, taskId: it.taskId && cardById(it.taskId) ? it.taskId : null });
+  });
+  return out;
+}
+/* open big ones that aren't in the sheet (or offered from yesterday) */
+function bigsOut(carry) {
+  const have = night ? night.items : [];
+  return cards().filter(c => !have.some(it => it.taskId === c.id || it.name.toLowerCase() === c.title.toLowerCase()) && !carry.some(o => o.taskId === c.id || o.name === c.title));
+}
+const yName = () => yesterday ? new Date(`${yesterday.dayKey}T12:00:00`).toLocaleDateString([], { weekday: "long" }) : "";
+const andList = a => a.map((x, i) => (i ? (i === a.length - 1 ? " and " : ", ") : "") + x).join("");
+/* yesterday's leftovers go in at the end, at their own size, as many as there is room for */
+function lineCarry(list) {
+  let n = 0;
+  list.forEach(c => { if (lineFull()) return; lineBegin(); night.items.push({ name: c.name, n: c.n, min: c.min, taskId: c.taskId, piece: c.taskId ? (knownNames().find(k => k.taskId === c.taskId) || {}).piece || "" : "" }); n++; });
+  if (n) lineSave();
+  return n;
+}
+/* eight choices 15 minutes apart, from half an hour before the time (never before `lo`), two hours on per "Later times" */
+function timeChoices(pen, lo, more) {
+  const c15 = m => Math.ceil(m / 15) * 15, base = Math.max(c15(lo), Math.floor(pen / 15) * 15 - 30) + (more || 0) * 120;
+  return Array.from({ length: 8 }, (_, i) => base + i * 15).filter(m => m <= NIGHT_LAST_MIN);
+}
+function timePicker(label, opts, cur, pinned) {
+  const later = opts.length === 8 && opts[7] + 15 <= NIGHT_LAST_MIN;
+  return `<div class="picker tpick" id="time-picker"><div class="tgrid" role="radiogroup" aria-label="${esc(label)}">${opts.map(m => `<button class="chip" role="radio" data-sat="${m}" aria-checked="${cur === m}"><span>${N(minHtml(m))}</span></button>`).join("")}</div>
+    <div class="pklinks">${pinned ? `<button class="textbtn" data-sat="free">No set time</button>` : ""}${later ? `<button class="textbtn" id="slater">Later times</button>` : ""}</div></div>`;
+}
+/* the sheet: on home under the ticket; `compact` under the dial while a block runs */
+function sheetView(compact) {
+  const rows = sheetRows(), tm = sheetTimes(), p = linePick, front = !S ? night && night.taken : -1;
+  const anyLeft = tm.left.length > 0;
+  const head = `<div class="dshead"><h2>${esc(todayName())}</h2>${compact
+    ? (anyLeft ? `<span class="from">Done around <b class="doneat">${N(minHtml(tm.endMin))}</b></span>` : "")
+    : `<span class="from">Starting around <button class="tok stok" id="sfrom" aria-expanded="${!!p && p.kind === "from"}" aria-controls="time-picker" aria-label="${minClock(shownFrom())}, when you start, change">${N(minHtml(shownFrom()))}</button></span>`}</div>`;
+  const fromPk = p && p.kind === "from" ? `<div class="spick">${timePicker("Starting around", timeChoices(shownFrom(), nowMin(), p.more), sheetFrom, false)}</div>` : "";
+  const lis = [];
+  rows.forEach(r => {
+    const it = r.it, name = tailOf(String(it.name));
+    if (r.left === 0) {
+      if (compact || r.running) return;
+      lis.push(`<li class="srow done"><span class="grip"></span><span class="stm"></span><div class="snm"><span class="sname">${esc(name)}</span></div><span class="sln"><span class="stamp sdone">Done</span></span><span class="sout"></span></li>`);
+      return;
+    }
+    const t = tm.at(r.g), j = tm.left.findIndex(x => x.g === r.g), sel = r.g === front && j === 0;
+    if (j > 0 && t.breakMin) lis.push(`<li class="sgap" aria-hidden="true"><span class="in"><span class="band" style="width:${Math.min(240, t.breakMin * 12)}px"></span><span>${N(`${t.breakMin} min break${t.freeMin ? `, then ${hm(t.freeMin)} free` : ""}`)}</span></span></li>`);
+    const size = r.left === it.n ? sizeText(it) : `${sizeText({ n: r.left, min: it.min })} more`;
+    const sw = !compact && it.taskId ? (c => c ? startOf(c) : "")(cardById(it.taskId)) || it.piece : "";
+    const open = k => !!p && p.kind === k && p.g === r.g;
+    lis.push(`<li class="srow${sel ? " sel" : ""}" data-srow="${r.g}">
+      <span class="grip" aria-hidden="true"></span>
+      <button class="stm${t.pinned ? " pin" : ""}" data-ltime="${r.g}" aria-expanded="${open("time")}" aria-controls="time-picker" aria-label="${minClock(t.at)}${t.pinned ? "" : ", pencilled"}, start time of ${esc(name)}, change">${N(minHtml(t.at))}</button>
+      <div class="snm"><button class="sname" data-sname="${r.g}" aria-label="${esc(name)}${sel ? ", on the ticket, change name" : ", put on the ticket"}">${esc(name)}</button>${sw ? `<span class="ssw">Start with: ${N(esc(moveText(sw)))}</span>` : ""}</div>
+      <button class="sln" data-lsize="${r.g}" aria-expanded="${open("size")}" aria-controls="night-picker" aria-label="${esc(size)}, length of ${esc(name)}, change">${N(esc(size))}</button>
+      <span class="sout"><button class="textbtn" data-sout="${r.g}" aria-label="Not today: ${esc(name)}">Not today</button></span>
+    </li>`);
+    if (open("size")) { const e = { n: r.left, min: it.min }; lis.push(`<li class="spick"><div class="picker" id="night-picker" role="radiogroup" aria-label="Length of ${esc(name)}">${ALL_LENGTHS.map(m => sizeChip(e, [1, m])).join("")}<div class="longrow">${MULTI_SIZES.map(s => sizeChip(e, s)).join("")}</div></div></li>`); }
+    if (open("time")) lis.push(`<li class="spick">${timePicker(`Start time of ${name}`, timeChoices(t.at, t.ready, p.more), it.at, it.at != null)}</li>`);
+  });
+  /* the open row: a field to write in; at six things it is gone, unless words are still being typed or wait there */
+  const end = !!p && p.kind === "end", full = lineFull(), field = !full || end;
+  const any = rows.length > 0;
+  const addTime = !anyLeft ? minHtml(Math.ceil(sheetStart() / 5) * 5) : "";
+  const addRow = field ? `<div class="saddrow"><span class="grip"></span><span class="stm">${addTime ? N(addTime) : ""}</span><label class="vh" for="linein">Add to ${esc(todayName())}</label><input class="sadd${full ? " over" : ""}" id="linein" value="${esc(end ? p.draft : lineOver)}" placeholder="${any ? "And then…" : "What’s first?"}" maxlength="120" autocomplete="off" spellcheck="false" enterkeyhint="done"></div>` : "";
+  let sugg = "";
+  if (!compact && !full) {
+    const carry = leftovers(), bigs = bigsOut(carry), parts = [];
+    if (carry.length) parts.push(`<p><button class="all" id="carryall">From ${esc(yName())}</button>, ${andList(carry.map((c, i) => `<button class="add" data-carry="${i}"><small>${N(esc(sizeText(c)))} of</small> <span class="sn">${esc(tailOf(c.name))}</span></button>`))}.</p>`);
+    if (bigs.length) parts.push(`<p>Your big ones, ${andList(bigs.map((c, i) => `<button class="add" data-sbig="${i}"><span class="sn">${esc(c.title)}</span></button>`))}.</p>`);
+    if (parts.length) sugg = `<div class="ssugg">${parts.join("")}</div>`;
+  }
+  const foot = !compact && anyLeft ? `<div class="dsfoot"><span><b>${N(hm(tm.focus))}</b> of focus</span><span>Done around <b class="doneat">${N(minHtml(tm.endMin))}</b></span></div>` : "";
+  return `<div class="sheetwrap${compact ? " flat" : ""}"><section class="daysheet${compact ? " compact" : ""}" aria-label="${esc(todayName())}">${head}${fromPk}
+    <ul class="srows">${lis.join("")}</ul>${addRow}${sugg}${foot}</section></div>`;
+}
+/* the sheet's presses, and the open row's field */
 function bindLine() {
-  fitAfter(); if (document.fonts) document.fonts.ready.then(fitAfter);
   const inp = $("#linein");
   if (inp) {
-    /* the open end is wherever you press in the paragraph that isn't a word */
-    inp.closest(".sentence").onclick = e => { if (!e.target.closest("button, input")) inp.focus(); };
+    inp.onfocus = () => { if (!linePick || linePick.kind !== "end") { closePicks(); linePick = { kind: "end", draft: inp.value, over: lineFull() }; lineOver = ""; } };
+    /* an empty field let go is no edit in progress, so the server's copy can land again */
+    inp.onblur = () => { if (linePick && linePick.kind === "end" && !inp.value.trim()) linePick = null; };
     inp.oninput = () => {
       typedAt = performance.now();
+      if (!linePick || linePick.kind !== "end") linePick = { kind: "end", draft: "" };
       if (inp.value.includes(",") && !lineFull()) { lineAdded(lineTake(inp.value)); return; }
-      /* words past six start flush with the things above them */
-      if (lineFull() && /^\s/.test(inp.value)) inp.value = inp.value.replace(/^\s+/, "");
-      linePick.draft = inp.value; inp.size = inp.value.length + 1;
-      const na = $(".nightadd"); if (na) na.hidden = !!inp.value.trim();
+      linePick.draft = inp.value;
+      const sg = $(".ssugg"); if (sg) sg.hidden = !!inp.value.trim();
     };
     inp.onpaste = e => {
       const t = (e.clipboardData || window.clipboardData).getData("text"); if (!/[\n;]/.test(t.trim())) return;
@@ -2515,245 +2461,102 @@ function bindLine() {
     };
     inp.onkeydown = e => {
       if (e.key === "Enter") {
-        e.preventDefault();
-        typedAt = performance.now();
+        e.preventDefault(); typedAt = performance.now();
         if (inp.value.trim() && !lineFull()) lineAdded(lineTake(inp.value + ","));
-        else if (!inp.value.trim()) { linePick = null; nextFocus = "#openend"; render(); }
+        else if (!inp.value.trim()) { linePick = null; inp.blur(); }
       } else if (e.key === "Backspace" && !inp.value) {
         /* the last thing added comes back as text */
-        const rest = lineRest(), last = rest[rest.length - 1]; if (!last) return;
-        e.preventDefault(); lineOut(last.g, false); linePick = { kind: "end", draft: last.name }; nextFocus = "#linein"; render();
+        const left = sheetLeft(), last = left[left.length - 1]; if (!last || last.running) return;
+        e.preventDefault(); lineOut(last.g, false); linePick = { kind: "end", draft: last.it.name }; nextFocus = "#linein"; render();
       }
     };
   }
   const same = (kind, g) => !!linePick && linePick.kind === kind && linePick.g === g;
+  /* a row, or its name: it goes on the ticket (next, while a block runs). The name of the row already on the ticket
+     opens the ticket's own name field. */
+  const toFront = g => {
+    const r = sheetRows().find(x => x.g === g); if (!r) return;
+    const name = tailOf(String(r.it.name));
+    setPicks(null, null);
+    if (!S && g === night.taken) { picker = "task"; render(); const t = $("#task"); if (t) { t.focus(); t.select(); } return; }
+    lineFirst(g); nextFocus = `[data-sname="${night.taken}"]`; render();
+    if (!S) reink(); say(S ? `${name} is next.` : `${name} is on the ticket.`);
+  };
+  document.querySelectorAll("[data-srow]").forEach(li => li.onclick = e => { if (e.target.closest("button, input, .spick") || sheetSwallow) return; const g = +li.dataset.srow; if (!S && g === night.taken) return; toFront(g); });
+  document.querySelectorAll("[data-sname]").forEach(b => b.onclick = () => toFront(+b.dataset.sname));
+  document.querySelectorAll("[data-sout]").forEach(b => b.onclick = () => {
+    const g = +b.dataset.sout, r = sheetRows().find(x => x.g === g); if (!r) return;
+    setPicks(null, null); lineOut(g); nextFocus = "#linein"; render(); say(`${tailOf(String(r.it.name))} is off today.`);
+  });
   document.querySelectorAll("[data-lsize]").forEach(b => b.onclick = () => { const g = +b.dataset.lsize; setPicks(null, same("size", g) ? null : { kind: "size", g }); render(); });
-  document.querySelectorAll("[data-lname]").forEach(b => b.onclick = () => { const g = +b.dataset.lname, open = !same("name", g); setPicks(null, open ? { kind: "name", g } : null); nextFocus = open ? "#lname" : `[data-lname="${g}"]`; render(); });
+  document.querySelectorAll("[data-ltime]").forEach(b => b.onclick = () => { const g = +b.dataset.ltime; setPicks(null, same("time", g) ? null : { kind: "time", g, more: 0 }); render(); });
+  on("#sfrom", () => { const open = !(linePick && linePick.kind === "from"); setPicks(null, open ? { kind: "from", more: 0 } : null); render(); });
+  on("#slater", () => { linePick.more = (linePick.more || 0) + 1; nextFocus = "#slater"; render(); });
+  document.querySelectorAll("[data-sat]").forEach(b => b.onclick = () => {
+    const v = b.dataset.sat, m = v === "free" ? null : +v, p = linePick;
+    if (p.kind === "from") { sheetFrom = m; linePick = null; nextFocus = "#sfrom"; if (night && BE) nightWrite(nightItems()); }
+    else { const r = sheetRows().find(x => x.g === p.g); if (!r) return; const i = cutAt(p.g), it = night.items[i]; if (!it) return;
+      if (m == null) delete it.at; else it.at = m; linePick = null; nextFocus = `[data-ltime="${p.g}"]`; lineSave(); }
+    render();
+  });
   document.querySelectorAll("[data-lsizeset]").forEach(b => b.onclick = () => {
     const [n, m] = b.dataset.lsizeset.split(":").map(Number), g = linePick.g;
     lineSize(g, n, m); if (!arrowing) { linePick = null; nextFocus = `[data-lsize="${g}"]`; }
     render();
   });
-  const ln = $("#lname"); if (ln) {
-    const done = () => { const g = linePick.g; closePicks(); nextFocus = `[data-lname="${g}"]`; render(); };
-    ln.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); done(); } };
-    on("#lnamedone", done);
-  }
-  /* the three links read the same under every name; which name they act on is the one whose field is open */
-  on("#lfirst", () => { const e = lineRest().find(x => x.g === linePick.g); linePick = null; lineFirst(e.g); nextFocus = S ? "#openend" : '[data-pick="task"]'; render(); if (!S) reink(); say(`${tailOf(e.name)} is first.`); });
-  on("#lout", () => {
-    const name = picker === "task" ? ticketItem().name : (lineRest().find(x => x.g === linePick.g) || {}).name, g = linePick && linePick.g;
-    if (picker === "task") { picker = null; lineOutFront(); } else { linePick = null; lineOut(g); }
-    nextFocus = "#openend"; render(); say(`${tailOf(name)} is out of tonight.`);
-  });
-  on("#ljobs", () => {
-    const g = linePick && linePick.g, id = picker === "task" ? fromCard.id : lineRest().find(x => x.g === g).taskId;
-    const back = picker === "task" ? '[data-pick="task"]' : `[data-lname="${g}"]`;
-    closePicks(false); render(); openPanel({ kind: "menu", id }, back);
-  });
-  document.querySelectorAll("[data-ladd]").forEach(b => b.onclick = () => lineAddKnown(addable()[+b.dataset.ladd]));
+  /* under the ticket's own name: off today, and into a big one's jobs */
+  on("#lout", () => { const name = ticketItem().name; picker = null; lineOutFront(); nextFocus = "#linein"; render(); say(`${tailOf(name)} is off today.`); });
+  on("#ljobs", () => { const id = fromCard.id; closePicks(false); render(); openPanel({ kind: "menu", id }, '[data-pick="task"]'); });
   document.querySelectorAll("[data-tname]").forEach(b => b.onclick = () => { const k = addable(true)[+b.dataset.tname]; if (!k) return; picker = null; putOnTicket(k); nextFocus = '[data-pick="task"]'; render(); reink(); say(`${k.name} is on the ticket.`); });
-  on("#openend", () => {
-    if (S && !(sheet && sheet.kind === "line")) { openLine(); return; }
-    const open = !(linePick && linePick.kind === "end");
-    const wait = lineOver; setPicks(null, open ? { kind: "end", draft: wait } : null); if (open) lineOver = ""; nextFocus = open ? "#linein" : "#openend"; render();
-  });
-  on("#onedeal", () => { closePicks(false); lineJust(); nextFocus = "#openend"; render(); say("Tonight is just this one."); });
-  on("#lineclose", () => closeLine());
-  on("#lineover", () => { const wait = lineOver; setPicks(null, { kind: "end", draft: wait, over: lineFull() }); lineOver = ""; nextFocus = "#linein"; render(); });
-  const scrim = sheet && sheet.kind === "line" ? $("#sheet-root .scrim:not(.leaving)") : null;
-  if (scrim) scrim.onclick = e => { if (e.target === scrim) closeLine(); };
+  /* under the open row: yesterday's leftovers, all at once or one by one, and the big ones not in the sheet */
+  on("#carryall", () => { const n = lineCarry(leftovers()); nextFocus = "#linein"; render(); if (n) say(`${n === 1 ? "It's" : "They're"} in ${todayName()}.`); });
+  document.querySelectorAll("[data-carry]").forEach(b => b.onclick = () => { const c = leftovers()[+b.dataset.carry]; if (!c) return; lineCarry([c]); nextFocus = "#linein"; render(); say(`${c.name} is in ${todayName()}.`); });
+  document.querySelectorAll("[data-sbig]").forEach(b => b.onclick = () => { const c = bigsOut(leftovers())[+b.dataset.sbig]; if (c) lineAddKnown(knownOf(c)); });
+  bindSheetDrag();
 }
-/* ---------- spec 014: the desk ----------
-   Three objects on a desk: the ticket you are dealing with, the tape of what's printed, and along the front edge the
-   roll: tonight as one length of tape, drawn to scale over a scale in the dial's ticks. It is on the desk only while
-   tonight holds more than the ticket (spec 017), and it mirrors the ticket's paragraph: a sitting is a panel as long
-   as its minutes, a break is a hatched length, a sitting that ran its full time carries its Done stamp and a green
-   foot, the running one's foot grows as its time is paid. A length still to come is pressed for its choices and
-   dragged to change the order; the dashed tail is the open end. Desk only: nothing here is drawn or bound below 820 px. */
-const ROLL_SPAN = 120, ROLL_TAIL = 8;
-function rollModel() {
-  if (!lineOn() || mode === "intercept") return { show: false };
-  const segs = [], sum = () => segs.reduce((a, s) => a + s.min, 0);
-  const F = (s, st) => segs.push({ t: "f", min: s.min, name: tailOf(String(s.name)), k: s.k || 0, of: s.of || 1, u: s.u, st });
-  const B = (min, st, name) => { if (min > 0) segs.push({ t: "b", min, st, name }); };
-  /* sittings one after another, the break between rounds between them */
-  const chain = (list, st0, st) => list.forEach((s, j) => { if (segs.length && segs[segs.length - 1].t === "f") B(breakBetween(segs[segs.length - 1].min), st); F(s, j ? st : st0); });
-  const all = sittingsOf(night), left = all.slice(night.taken);
-  /* what's left can be pressed and moved: each sitting carries the place of its length among them */
-  const units = lineUnits(); left.forEach((x, j) => { const g = night.taken + j; x.u = units.findIndex((un, n) => g >= un.g && (n === units.length - 1 || g < units[n + 1].g)); });
-  let nowAt = 0;
-  if (S) {
-    /* the block running is the line's when its deal took a sitting of it */
-    const mine = S.fromNight != null ? all[S.fromNight] : null;
-    chain(all.slice(0, mine ? night.taken - 1 : night.taken), "paid", "paid");
-    if (segs.length && S.blocks[0].type === "focus") B(breakBetween(segs[segs.length - 1].min), "paid");
-    S.blocks.forEach((b, j) => {
-      const min = j === S.idx ? S.durMs / 60000 : b.min;
-      if (j === S.idx) nowAt = sum() + (1 - remaining() / S.durMs) * min;
-      /* the block's time is up: its Done stamp lands on the roll while the done sheet is open */
-      const st = j < S.idx || (j === S.idx && remaining() <= 0) ? "paid" : j === S.idx ? "run" : "next";
-      if (b.type === "break") B(min, st, j === 0 ? b.label : ""); else F({ min, name: mine ? mine.name : b.label, k: mine ? mine.k : 0, of: mine ? mine.of : 1 }, st);
-    });
-    chain(left, "", "");
-  } else {
-    chain(all.slice(0, night.taken), "paid", "paid");
-    nowAt = sum();
-    if (deal.act && !fcDirect()) B(deal.breakMin, "", deal.act);
-    left.forEach((s, j) => { if (j) B(breakBetween(left[j - 1].min), ""); F(s, j ? "" : "next"); });
-  }
-  const total = sum(), tail = !lineFull(), span = Math.max(total + (tail ? ROLL_TAIL : 0), ROLL_SPAN);
-  const run = segs.find(s => s.st === "run");
-  const focus = segs.reduce((a, s) => a + (s.t === "f" && s.st !== "paid" ? (s === run ? Math.ceil(remaining() / 60000) : s.min) : 0), 0);
-  /* the deal's own break, still to come, leads the caption */
-  const lead = segs.find(x => x.t === "b" && x.name && x.st !== "paid");
-  return { show: true, segs, total, span, tail, nowAt, focus, lead, endIn: (total - nowAt) * 60000 };
-}
-/* which length's choices are open on the ticket: it is ringed on the roll */
-const rollOn = u => { if (!S && u === 0) return picker === "focus"; const e = lineUnits()[u]; return !!e && !!linePick && linePick.kind === "size" && linePick.g === e.g; };
-function rollView() {
-  const m = rollModel(); if (!m.show || !m.total) return "";
-  const pct = v => (100 * v / m.span).toFixed(3);
-  const seg = s => {
-    const end = s === m.segs[m.segs.length - 1] ? " end" : "";
-    if (s.t === "b") return `<i class="rs b ${s.st}${end}" style="flex:${s.min}"></i>`;
-    const size = `${Math.round(s.min)} min${s.of > 1 ? `, ${partOf(s)}` : ""}`;
-    /* a sitting carries Done once it has run its full time, inked; a stopped one is back among what's to come */
-    const mark = s.st === "paid" ? `<span class="landed"><span class="stamp">Done</span></span>` : "";
-    const inner = `<b class="nm">${N(esc(s.name))}</b><em>${N(size)}</em>${mark}${s.st === "paid" || s.st === "run" ? `<i class="ink"${s.st === "run" ? ` id="rollink"` : ""}></i>` : ""}`;
-    return s.u != null && s.u >= 0 && /^(next)?$/.test(s.st)
-      ? `<button class="rs f ${s.st}${end}${rollOn(s.u) ? " on" : ""}" style="flex:${s.min}" data-roll="${s.u}" aria-label="${esc(s.name)}, ${esc(size)}, change length">${inner}</button>`
-      : `<div class="rs f ${s.st}${end}" style="flex:${s.min}">${inner}</div>`;
-  };
-  /* the clock printed on the desk under the roll, in the dial's ticks: every 5 minutes, longer each quarter, the hour named */
-  const ticks = [], now = Date.now() + (BE ? 0 : DEMO_SHIFT), start = now - m.nowAt * 60000, d0 = new Date(start);
-  d0.setSeconds(0, 0); d0.setMinutes(Math.floor(d0.getMinutes() / 5 + 1) * 5);
-  for (let t = d0.getTime(); (t - now) / 60000 <= m.span - m.nowAt; t += 300000) {
-    const d = new Date(t), mi = d.getMinutes(), h = d.getHours();
-    ticks.push(`<i class="${mi ? mi % 15 ? "" : "q" : "hr"}" style="left:${pct(m.nowAt + (t - now) / 60000)}%">${mi ? "" : `<b>${h % 12 || 12}</b>${h < 12 ? "am" : "pm"}`}</i>`);
-  }
-  const head = `<p class="rhead"><span class="rh" style="flex:${m.total}"><span>${N(`${m.lead ? `${m.lead.min} min of ${esc(m.lead.name)}, then ` : ""}${hm(m.focus)} of focus`)}</span>${!S && lineRest().length ? "" : `<span class="at">Done around <b>${clockStr(Date.now() + m.endIn).replace(/([ap]m)$/, "<small>$1</small>")}</b></span>`}</span>${m.span > m.total ? `<i style="flex:${m.span - m.total}"></i>` : ""}</p>`;
-  /* the bare desk past the roll's end: while tonight has room, it is the open end */
-  const rest = m.span <= m.total ? "" : m.tail ? `<button class="rest tail" id="rolltail" style="flex:${m.span - m.total}" aria-label="Add to tonight"></button>` : `<span class="rest" style="flex:${m.span - m.total}"></span>`;
-  return `${head}<div class="rband">${m.segs.map(seg).join("")}${rest}</div><div class="rrule" aria-hidden="true">${ticks.join("")}</div>`;
-}
-function paintRoll(wide) {
-  const rl = $("#roll"); if (!rl) return;
-  const html = wide ? rollView() : "";
-  rl.hidden = !html;
-  if (rl.dataset.sig !== html) {
-    rl.innerHTML = html; rl.dataset.sig = html;
-    /* a length pressed opens that item's choices on the ticket (on the sheet while a block runs) */
-    rl.querySelectorAll("[data-roll]").forEach(b => b.onclick = () => {
-      const u = +b.dataset.roll, e = lineUnits()[u]; if (!e) return;
-      if (S) { openLine({ kind: "size", g: e.g }); return; }
-      if (tab !== "now") setTab("now");
-      if (u === 0) setPicks(picker === "focus" ? null : "focus", null);
-      else setPicks(null, linePick && linePick.kind === "size" && linePick.g === e.g ? null : { kind: "size", g: e.g });
-      render();
-    });
-    const tail = rl.querySelector("#rolltail"); if (tail) tail.onclick = () => {
-      if (S) { openLine(); return; }
-      if (tab !== "now") setTab("now");
-      const wait = lineOver; setPicks(null, { kind: "end", draft: wait }); lineOver = ""; nextFocus = "#linein"; render();
-    };
-    bindRollDrag(rl);
-  }
-  inkRoll(); snapTape(); placeSheet(); seatRoll();
-}
-/* the roll keeps to the window's foot only while nothing on the stage would lie under it there; on a stage taller
-   than the window it lies in the page after the stage, so it never covers a control */
-function seatRoll() {
-  const rl = $("#roll"); if (!rl || rl.hidden) return;
-  rl.classList.remove("flow");
-  const last = $("#view").lastElementChild; if (!last) return;
-  /* its top padding is clear down to the last 14 px, where its paper fades in */
-  const clear = Math.max(0, (parseFloat(getComputedStyle(rl).paddingTop) || 0) - 14);
-  rl.classList.toggle("flow", last.getBoundingClientRect().bottom + scrollY > innerHeight - rl.offsetHeight + clear + 2);
-}
-addEventListener("resize", () => seatRoll());
-/* the web fonts change the stage's height once they land */
-if (document.fonts) document.fonts.ready.then(() => seatRoll());
-/* desk: a decision sheet starts on the line the ticket and the tape start on, and stops a strip above the roll */
-function placeSheet() {
-  const root = document.documentElement, ts = document.querySelector(".tapeside"), band = document.querySelector("#roll:not([hidden]) .rband");
-  if (!WIDE.matches || !ts || !document.body.classList.contains("sheeted")) { root.style.removeProperty("--sheettop"); root.style.removeProperty("--sheetfoot"); return; }
-  root.style.setProperty("--sheettop", `${Math.round(ts.getBoundingClientRect().top + 4)}px`);
-  if (band) root.style.setProperty("--sheetfoot", `${Math.round(innerHeight - band.getBoundingClientRect().top + 30)}px`); else root.style.removeProperty("--sheetfoot");
-}
-/* desk: drag a length along the roll to change tonight's order (Chris, Nov 11): anything not yet started. A press
-   without a drag opens its choices. */
-let rollSwallow = false;
-function bindRollDrag(rl) {
-  const band = rl.querySelector(".rband"); if (!band || !band.querySelector("[data-roll]")) return;
-  band.addEventListener("click", e => { if (rollSwallow) { e.stopPropagation(); e.preventDefault(); } }, true);
-  band.querySelectorAll("[data-roll]").forEach(el => el.onpointerdown = e => {
+/* desk: drag a row by its grip to change the order of what's still to come. A press without a drag does nothing more. */
+let sheetSwallow = false;
+function bindSheetDrag() {
+  const list = $(".daysheet .srows"); if (!list || !WIDE.matches) return;
+  list.querySelectorAll(".srow[data-srow] .grip").forEach(grip => grip.onpointerdown = e => {
     if (e.button !== 0) return;
-    const key = el.dataset.roll, from = +key, x0 = e.clientX, br = band.getBoundingClientRect();
-    const mine = [...band.querySelectorAll(`[data-roll="${key}"]`)], spans = new Map();
-    band.querySelectorAll("[data-roll]").forEach(o => { if (o.dataset.roll === key) return; const r = o.getBoundingClientRect(), v = +o.dataset.roll, was = spans.get(v);
-      spans.set(v, was ? { l: Math.min(was.l, r.left), r: Math.max(was.r, r.right) } : { l: r.left, r: r.right }); });
-    const order = [...spans.keys()].sort((a, b) => a - b);
+    const li = grip.closest(".srow"), units = lineUnits(), from = units.findIndex(u => u.g === +li.dataset.srow); if (from < 0) return;
+    const others = [...list.querySelectorAll(".srow[data-srow]")].filter(x => x !== li), y0 = e.clientY, lr = list.getBoundingClientRect();
     let moved = false, to = from, mark = null;
-    try { el.setPointerCapture(e.pointerId); } catch (err) {}
-    el.onpointermove = ev => {
-      const dx = ev.clientX - x0; if (!moved && Math.abs(dx) < 6) return;
-      if (!moved) { moved = true; rollDragging = true; band.classList.add("dragging"); mine.forEach(p => p.classList.add("lift")); mark = document.createElement("i"); mark.className = "rmark"; band.appendChild(mark); }
-      mine.forEach(p => { p.style.transform = `translateX(${dx}px)`; });
-      const before = order.filter(v => (spans.get(v).l + spans.get(v).r) / 2 < ev.clientX); to = before.length;
-      const xm = before.length ? spans.get(before[before.length - 1]).r : order.length ? spans.get(order[0]).l : br.left;
-      mark.style.left = `${xm - br.left}px`;
+    try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+    grip.onpointermove = ev => {
+      const dy = ev.clientY - y0; if (!moved && Math.abs(dy) < 6) return;
+      if (!moved) { moved = true; sheetDragging = true; list.classList.add("dragging"); li.classList.add("lift"); mark = document.createElement("i"); mark.className = "smark"; list.appendChild(mark); }
+      li.style.transform = `translateY(${dy}px)`;
+      const before = others.filter(o => { const r = o.getBoundingClientRect(); return (r.top + r.bottom) / 2 < ev.clientY; });
+      to = before.length;
+      const ym = before.length ? before[before.length - 1].getBoundingClientRect().bottom : others.length ? others[0].getBoundingClientRect().top : lr.top;
+      mark.style.top = `${ym - lr.top}px`;
     };
-    el.onpointerup = el.onpointercancel = ev => {
-      el.onpointermove = el.onpointerup = el.onpointercancel = null; if (!moved) return;
-      rollSwallow = true; setTimeout(() => { rollSwallow = false; }, 0);
-      rollDragging = false; band.classList.remove("dragging"); mine.forEach(p => { p.classList.remove("lift"); p.style.transform = ""; }); if (mark) mark.remove();
+    grip.onpointerup = grip.onpointercancel = ev => {
+      grip.onpointermove = grip.onpointerup = grip.onpointercancel = null; if (!moved) return;
+      sheetSwallow = true; setTimeout(() => { sheetSwallow = false; }, 0);
+      sheetDragging = false; list.classList.remove("dragging"); li.classList.remove("lift"); li.style.transform = ""; if (mark) mark.remove();
       if (ev.type === "pointerup" && to !== from) lineMove(from, to); else if (BE && nightDue) render();
     };
   });
 }
-/* the tape scrolls inside its column; with the roll on the desk the column is shorter, so it ends on a whole row
-   (a deal, the totals, the week's note) instead of tearing through one */
-addEventListener("resize", () => snapTape());
-if (document.fonts) document.fonts.ready.then(() => snapTape());
-function snapTape() {
-  const sc = document.querySelector(".tapeside > .tape"); if (!sc) return;
-  sc.style.height = "";
-  if (!WIDE.matches || $("#roll").hidden || sc.scrollHeight <= sc.clientHeight + 1) return;
-  const top = sc.getBoundingClientRect().top - sc.scrollTop, room = sc.clientHeight - 8;
-  let best = 0;
-  sc.querySelectorAll(".tapehead, .stubs > li, .totals, .insight, .tocome").forEach(el => { const b = el.getBoundingClientRect().bottom - top; if (b <= room && b > best) best = b; });
-  if (best) sc.style.height = `${Math.ceil(best + 8)}px`;
-}
-/* one transform a frame while a sitting runs: no layout, no repaint of the roll */
-function inkRoll() { const k = document.getElementById("rollink"); if (k && S) k.style.setProperty("--paid", Math.max(0, Math.min(1, 1 - remaining() / S.durMs)).toFixed(4)); }
-
-/* the unprinted part of the phone's tape (issue #16): one list with the printed deals, read as one timeline, newest
-   at the top. What's to come sits above a "now" line, the next sitting nearest it; what has printed runs on below.
-   While a block runs, its own "now" row is the line. */
-const partOf = s => s.of > 1 ? `part ${s.k + 1} of ${s.of}` : "";
-function toComeView() {
-  const left = lineOn() ? nightLeft() : []; if (!left.length) return "";
-  /* one row per item, with its own length (issue #14): an item's parts are one row, "1h" over "2 × 30 min" */
-  const rows = [];
-  left.forEach(s => { const r = rows[rows.length - 1]; if (r && s.k > 0 && r.name === s.name && r.min === s.min) r.parts.push(s); else rows.push({ name: s.name, min: s.min, piece: s.piece, parts: [s] }); });
-  const focus = left.reduce((a, s) => a + s.min, 0), ends = clockStr(Date.now() + lineEndsIn());
-  return `<section class="tocome" aria-label="Still to come"><ol reversed>${rows.map((r, i) => {
-    const n = r.parts.length, first = r.parts[0];
-    const sub = [r.piece && first.k === 0 ? r.piece : "", n > 1 ? `in ${n} parts` : first.of > 1 ? partOf(first) : ""].filter(Boolean).join(", ");
-    const next = i === 0 && !S;
-    return `<li${next ? ` class="next"` : ""}><b>${N(n > 1 ? hm(n * r.min) : `${r.min} min`)}</b><span><span class="nm">${esc(tailOf(r.name))}</span>${sub ? `<em>${N(esc(sub))}</em>` : ""}</span>${next ? `<span class="wait" aria-hidden="true"><span class="stamp">Done</span></span>` : ""}</li>`; }).reverse().join("")}</ol><p class="nowline">${S ? "" : "<b>now</b>"}<span>${N(hm(focus))}, done around <b>${N(ends.replace(/([ap]m)$/, "<small>$1</small>"))}</b></span></p></section>`;
+/* desk: a decision sheet starts on the line the ticket and the tape start on */
+function placeSheet() {
+  const root = document.documentElement, ts = document.querySelector(".tapeside");
+  if (!WIDE.matches || !ts || !document.body.classList.contains("sheeted")) { root.style.removeProperty("--sheettop"); return; }
+  root.style.setProperty("--sheettop", `${Math.round(ts.getBoundingClientRect().top + 4)}px`);
 }
 function startView() {
   const c = fromCard ? cardById(fromCard.id) : null; if (c && c.comeback) noteComeback(c.id);
-  /* the quiet links under the ticket, one row: the break (a big one's sitting takes one first; a deal with one skips
-     it), then "Just this one", which clears the rest and is there whenever there is an "After that" */
+  /* the quiet link under the ticket: the break (a big one's sitting takes one first; a deal with one skips it) */
   const brk = fcDirect() ? (picker === "act" ? "" : `<button class="textbtn" id="breakfirst">Take a break first</button>`)
     : deal.act ? `<button class="textbtn" id="skipbreak">Skip ${esc(deal.act)}, start ${esc(fromCard ? fromCard.title : big.on ? bigTitle() : shortTask())} now</button>` : "";
-  const just = lineRest().length ? `<button class="textbtn" id="onedeal">Just this one</button>` : "";
+  /* spec 018: the day's sheet under the ticket and the room */
   return `<h1 class="home vh">Make a deal</h1>${weekView()}${ticket(true)}
-  ${brk || just ? `<div class="under">${brk}${just}</div>` : ""}
-  <section class="rows anchor" aria-label="Your room">${presence()}</section>`;
+  ${brk ? `<div class="under">${brk}</div>` : ""}
+  <section class="rows anchor" aria-label="Your room">${presence()}</section>
+  ${sheetView(false)}`;
 }
 function interceptView() {
   return `<div style="display:flex;gap:14px;align-items:center"><span class="appicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8" fill="#fff"/></svg></span>
@@ -2772,15 +2575,6 @@ function presence(still) {
   if (still) return `<button class="presence" id="toroom">${faces}<span>${S && S.with ? "Focusing with Maya" : "Maya’s focusing too"}</span><span class="see">See room</span></button>`;
   return `<button class="presence" id="toroom">${faces}<span>${N("Maya, 14 min left")}</span><span class="see">See room</span></button>`;
 }
-/* the close under the dial (spec 017): what comes after this deal, then "And you're done", whose last words raise
-   the sheet where tonight is added to or changed without stopping */
-const runDone = () => lineFull() ? "you’re done" : `<button class="tok" id="openend" aria-haspopup="dialog">you’re done</button>`;
-function runClose(clock = true) {
-  const names = lineRest().map(e => `<span class="nowrap">${e.more ? "more " : ""}${esc(tailOf(e.name))}</span>`);
-  const said = names.length > 1 ? `${names.slice(0, -1).join(", ")} <span class="nowrap">and ${names[names.length - 1]}.</span>` : `${names[0]}.`;
-  const done = runDone();
-  return `${names.length ? `<span class="nl">After that, ${said}</span> ` : ""}<span class="nl nowrap">And ${done}${names.length && clock ? ` around <span class="at">${clockStr(Date.now() + lineEndsIn()).replace(/([ap]m)$/, "<small>$1</small>")}</span>` : ""}.</span>`;
-}
 function runningView() {
   const b = cur(), isB = b.type === "break", r = remaining(), m = minsLeft();
   const nxt = S.blocks[S.idx + 1], heads = isHeads();
@@ -2789,7 +2583,7 @@ function runningView() {
   const quiet = !!(sheet && tab === "now");
   /* the next step always sits under the dial, in every state, so the dial never moves: the deal's own next block, then the close */
   const desk = WIDE.matches;
-  const then = `${nxt ? `<span class="nl"><span class="swatch ${nxt.type}" aria-hidden="true"></span>Then ${esc(longName(nxt))} for ${nxt.min} min.</span> ` : ""}${desk ? "" : runClose()}`;
+  const then = nxt ? `<span class="nl"><span class="swatch ${nxt.type}" aria-hidden="true"></span>Then ${esc(longName(nxt))} for ${nxt.min} min.</span>` : "";
   const note = quiet ? `<p class="note"></p>` : toast ? `<p class="note go" role="status">${N(esc(toast))}</p>` : `<p class="note">${N(then)}</p>`;
   /* on focus blocks of 45+, a reserved slot under the next step: silent, 3 minutes at the midpoint, then empty again */
   const half = isHalfway();
@@ -2804,15 +2598,13 @@ function runningView() {
   /* Stop for now is the quiet way out of a focus block and of a break (spec 017: it keeps your place). Spec 014, desk:
      it sits under the name, and the room row keeps the left edge it has everywhere else. */
   const stop = `<button class="textbtn" id="endearly">Stop for now</button>`;
-  /* desk: the close sits under the name in every running state, without the time: the roll says when */
-  const close = desk ? `<p class="then">${runClose(false)}</p>` : "";
   return `<div class="runwrap"><section class="runticket" aria-label="Your deal, running"><div class="now${tn != null ? " turn" : dn != null ? " dealin" : ""}"${nowLag != null ? ` style="${lagVar(nowLag)}"` : ""}>
     <div class="nowhead">
       <span class="kind"><span class="swatch ${isB ? "break" : "focus"}" aria-hidden="true"></span>${isB ? "Your break" : "Focus"}</span>
     </div>
     <h1>${tn != null && turnFrom && turnFrom.label ? `<span class="isname">${esc(title(b.label))}</span><span class="wasname" aria-hidden="true">${esc(turnFrom.label)}</span>` : esc(title(b.label))}</h1>
     ${sw ? `<p class="sub startw"><span>Start with:</span> ${N(esc(moveText(sw)))}</p>` : ""}
-    ${close}${desk ? stop : ""}
+    ${desk ? stop : ""}
   </div>
   <div class="timerwrap">
     <div class="dial${S.justStarted ? " sweep" : ""}${r <= 0 ? " done" : ""}${heads ? " heads" : ""}${tn != null ? " turn" : wd != null ? " wind" : ""}" style="--p:${r <= 0 ? 0 : (r / S.durMs).toFixed(4)};${dialTicks(S.durMs / 60000)}${dl != null ? ";" + lagVar(dl) : ""}" role="img" aria-label="${r <= 0 ? (dealDone() ? "Deal done" : "Time is up") : m + " minutes left" + (half ? ", halfway" : "")}">
@@ -2829,7 +2621,8 @@ function runningView() {
   <section class="rows" aria-label="Your room">
     ${presence(!isB)}
   </section>
-  ${S.debt > 0 ? `<p class="soft small">You borrowed ${N(S.debt)} ${S.debt === 1 ? "minute" : "minutes"}. They come off your next break, and if you stop here you don't owe them.</p>` : ""}`;
+  ${S.debt > 0 ? `<p class="soft small">You borrowed ${N(S.debt)} ${S.debt === 1 ? "minute" : "minutes"}. They come off your next break, and if you stop here you don't owe them.</p>` : ""}
+  ${sheetView(true)}`;
 }
 
 function renderSheet() {
@@ -2838,8 +2631,6 @@ function renderSheet() {
   document.body.classList.toggle("sheeted", open);
   /* spec 014: the done sheet ends the clock; on a desk the clock steps off instead of peeking over the paper */
   document.body.classList.toggle("sheet-done", open && sheet.kind === "done");
-  /* the line's sheet is raised mid-block: the clock keeps its place behind it */
-  document.body.classList.toggle("sheet-line", open && sheet.kind === "line");
   placeSheet();
   if (!open) {
     /* the closing sheet slides back down; it is already out of the accessibility tree and takes no taps */
@@ -2866,17 +2657,12 @@ function renderSheet() {
   setInert();
   /* every sheet opens on its heading, never on a button, so a stray tap, a switch step or a screen reader's double tap
      can't start anything (spec 010) */
-  /* the line's sheet is raised to write in: its cursor is waiting */
-  if (sheet.focusMe) { const h = (sheet.kind === "line" && $("#linein")) || $("#sh"); if (h) h.focus({ preventScroll: true }); sheet.focusMe = false; }
+  if (sheet.focusMe) { const h = $("#sh"); if (h) h.focus({ preventScroll: true }); sheet.focusMe = false; }
 }
 /* the bookmark's text goes in after the sheet is compared, so typing alone never redraws it */
 const BOOKMARK_SLOT = "{{bookmark-text}}";
 /* the sheet's markup for the current state (pure apart from the third ask's default first thing) */
 function sheetBody() {
-  /* spec 017: the rest of tonight, raised over the running block */
-  if (sheet.kind === "line") return `<span class="grab" aria-hidden="true"></span><h2 id="sh" class="vh" tabindex="-1">After this</h2>
-      ${afterPara()}${lineOn() ? nightStrip(sittingsOf(night), S.fromNight != null ? night.taken - 1 : night.taken, "onsheet") : ""}${closing()}
-      <button class="textbtn" id="lineclose">Close</button>`;
   /* a notes sheet keeps showing its own block, so text being typed stays put if the session moves on */
   const at = sheet.notes ? sheet.notes.idx : S.idx;
   const b = S.blocks[at], nxt = S.blocks[at + 1], over = remaining() <= 0;
@@ -2920,7 +2706,6 @@ function sheetBody() {
         ${n ? `<div class="rest"><p id="dealcost">${serial}<b>${N(`${b.min} min of ${esc(card ? name : lowerName(name))}`)}</b></p>${notes}</div>`
           : `<p class="rest" id="dealcost">${serial}<b>${N(`${b.min} min of ${esc(card ? name : lowerName(name))}`)}</b></p>`}
       </div>
-      ${lineOn() ? nightStrip(sittingsOf(night), night.taken, "onsheet") : ""}
       <p class="againq" id="againh">${nextUp ? "Next up?" : "Another round?"}</p>
       <div class="terms" role="group" aria-labelledby="againh">${termTicket("button", ` id="again" aria-label="${nextUp ? "Deal the next one" : "Deal another round"}: ${esc(line)}${owed ? ` ${esc(owed)}` : ""}"`, esc(line).replace(/(\d+) min\b/g, `<span class="nowrap">$1 min</span>`), esc(owed))}</div>
       <button class="secondary" id="donenow">Done for now</button>
@@ -3548,8 +3333,8 @@ function ledgerView() {
   const n = k => ledger.filter(e => e.kind === k).length;
   const deals = dealCount(), studied = studiedMin(), { rows, live } = sittingRows();
   const any = ledger.length || studied;
-  return `<div class="tapehead"><h2 id="tapeh" tabindex="-1">Today's deals</h2><span class="tapeval" id="tapeval"></span></div>${toComeView()}
-  ${!any && !nightLeft().length ? `<p class="soft">Nothing yet. Every deal you make lands here, with its terms.</p>` : ""}
+  return `<div class="tapehead"><h2 id="tapeh" tabindex="-1">Today's deals</h2><span class="tapeval" id="tapeval"></span></div>
+  ${!any && !S ? `<p class="soft">Nothing yet.</p>` : ""}
   ${ledger.length || S ? `<ul class="stubs" aria-label="Deals, newest first">${S ? `<li class="stubcard live${live ? freshStub(live.e) : ""}"><span class="t">${live ? `<b>${clockHtml(live.e.t)}</b>${remaining() <= 0 ? "" : `<span class="till">to <span class="num paying">now</span></span>`}` : `<b>now</b>`}${remaining() <= 0 ? `<span class="stamp plain">Time's up</span>` : ""}</span><span class="what"><span class="row"><span class="title">${esc(title(cur().label))}</span></span><em>${N(cur().type === "focus" ? (sp => sp ? `${cur().min} min, ${partOf(sp)}` : `${cur().min} min of focus`)(runningPart()) : `${cur().min} min break`)}</em></span></li>` : ""}${rows.map((r, i) => `<li class="stubcard${freshStub(r.end || r.e)}">${sittingInner(r, i)}</li>`).reverse().join("")}</ul>` : ""}
   ${any ? `<dl class="totals">
     <div class="go"><dt>Studied</dt><dd>${N(studied)} min</dd></div>
@@ -3877,8 +3662,6 @@ function takeBonus() {
 /* Escape never commits you to anything: it backs out one step, or does nothing */
 function escape() {
   if (sheet.sealing) return;
-  /* the line's sheet: Escape closes what is open on it (dropping what was being typed), then the sheet */
-  if (sheet.kind === "line") { if (linePick) { linePick = null; nextFocus = "#openend"; render(); } else closeLine(false); return; }
   if (sheet.pick) { sheet.pick = false; nextFocus = "#intenttok"; render(); return; }
   if (sheet.kind === "done") { dismiss(); return; }
   if (sheet.kind === "boundary" && sheet.asking) { sheet.asking = false; sheet.need = false; sheet.focusMe = true; render(); return; }
@@ -3966,7 +3749,8 @@ document.addEventListener("keydown", e => {
   /* on the ticket, Escape closes whatever is open (a picker, a name's field, the open end) and drops what was being typed */
   if (e.key === "Escape" && !sheet && !inPanel && (picker || linePick)) {
     e.preventDefault();
-    const back = picker ? `[data-pick="${picker}"]` : linePick.kind === "end" ? "#openend" : `[data-l${linePick.kind}="${linePick.g}"]`;
+    const back = picker ? `[data-pick="${picker}"]` : linePick.kind === "end" ? null : linePick.kind === "from" ? "#sfrom" : `[data-l${linePick.kind}="${linePick.g}"]`;
+    if (!back && document.activeElement) document.activeElement.blur();
     closePicks(false); nextFocus = back; render(); return;
   }
   if (!sheet && !inPanel) return;
@@ -3987,9 +3771,9 @@ document.addEventListener("keydown", e => {
 
 /* a press anywhere that isn't a control closes whatever is open on the paragraph, keeping what was typed */
 document.addEventListener("click", e => {
-  if ((!picker && !linePick) || stamping || panelOpen() || (sheet && sheet.kind !== "line")) return;
+  if ((!picker && !linePick) || stamping || panelOpen() || sheet) return;
   const t = e.target; if (!t.closest || !document.contains(t)) return;
-  if (t.closest("button, input, textarea, select, label, a, .picker, .nightadd, .sentence.after")) return;
+  if (t.closest("button, input, textarea, select, label, a, .picker, .nightadd, .srow")) return;
   closePicks(); render();
 });
 /* a list pasted on home (anywhere but into a field) lands at the open end */
@@ -4061,7 +3845,7 @@ function tick() {
       if (d && !reduce && !S.justStarted) d.style.setProperty("--p", (r / S.durMs).toFixed(4));
     }
   }
-  syncArcs(); syncVoice(); paintPip(); inkRoll();
+  syncArcs(); syncVoice(); paintPip();
   requestAnimationFrame(tick);
 }
 
@@ -4181,43 +3965,41 @@ function fromHash() {
     weekAsk = { key: "2026-11-08" };
     if (h === "checkin-cards") bigOneCards = demoCards(DEMO_CARDS.slice(0, 2));
   }
-  /* spec 017, "And then": an evening at 7:52pm with big ones open and a reading deal already done. The sample night is
-     History paper 30 min (a big one), Orgo problem set 4 45 min, BIO 180 ch. 7 20 min. */
-  else if (h.startsWith("then-")) {
+  /* spec 018, the day sheet: an evening at 6:52pm with big ones open and a reading deal already done. Today is History
+     paper 45 min (a big one), Orgo problem set 4 45 min (a big one), BIO 180 ch. 7 20 min pinned at 9:00pm and Email
+     Prof. Ruiz 15 min; yesterday left Lab report and Stats quiz undone. */
+  else if (h.startsWith("sheet")) {
     /* "-tape": the same state, scrolled to the phone's tape */
     if (h.endsWith("-tape")) { h = h.slice(0, -5); requestAnimationFrame(() => requestAnimationFrame(() => { const t = $("#side-ledger"); if (t) t.scrollIntoView({ block: "start" }); })); }
-    const st = h.slice(5);
-    DEMO_SHIFT = shiftTo(19, 52);
-    ledger = [stubOf({ kind: "freebie", blockLabel: "Reels", minutes: 5 }, "7:18pm"), stubOf({ kind: "deal", blockLabel: "Reading, BIO 180 ch. 7", minutes: 12 }, "7:19pm"), stubOf({ kind: "done", blockLabel: "Reading, BIO 180 ch. 7", minutes: 12 }, "7:31pm")];
+    const st = h.slice(6) || "day";
+    DEMO_SHIFT = shiftTo(18, 52);
+    ledger = [stubOf({ kind: "freebie", blockLabel: "Reels", minutes: 5 }, "6:18pm"), stubOf({ kind: "deal", blockLabel: "Reading, BIO 180 ch. 7", minutes: 12 }, "6:19pm"), stubOf({ kind: "done", blockLabel: "Reading, BIO 180 ch. 7", minutes: 12 }, "6:31pm")];
     studied = 12;
-    /* then-one: one plain deal, no big ones. Every other state has four open, History paper first. */
-    if (st !== "one") bigOneCards = demoCards(DEMO_CARDS.slice(0, 4));
-    const H = { name: "History paper", n: 1, min: 30, taskId: "paper", piece: "" }, O = { name: "Orgo problem set 4", n: 1, min: 45, taskId: "orgo", piece: "Problems 5 to 8" }, B = { name: "BIO 180 ch. 7", n: 1, min: 20, taskId: null, piece: "" };
-    const plain = (name, min) => ({ name, n: 1, min, taskId: null, piece: "" });
-    /* then-bigone: the big one seated, alone. then-open: its open end pressed, the names waiting. */
-    if (st === "open") { linePick = { kind: "end", draft: "" }; after = () => { const f = $("#linein"); if (f) f.focus(); }; }
-    /* issue #14: numbered coursework typed at the open end, one length each */
-    else if (st === "lectures") { seatFirst(); lineTake("lecture 15, lecture 16 1h, lab 20 45m,"); }
-    else if (st === "six") night = { items: [H, O, B, plain("Lab report", 30), plain("Email TA", 15), plain("Stats quiz", 20)], taken: 0 };
-    else if (!["one", "bigone"].includes(st)) night = { items: [H, O, B], taken: 0 };
-    /* a word of the rest pressed: a name, a length; and the ticket's own name */
-    if (st === "name") { linePick = { kind: "name", g: 1 }; after = () => { const f = $("#lname"); if (f) f.focus(); }; }
+    bigOneCards = demoCards(DEMO_CARDS.slice(0, 4));
+    const H = { name: "History paper", n: 1, min: 45, taskId: "paper", piece: "" }, O = { name: "Orgo problem set 4", n: 1, min: 45, taskId: "orgo", piece: "Problems 5 to 8" };
+    const plain = (name, min, at) => ({ name, n: 1, min, taskId: null, piece: "", ...(at != null ? { at } : {}) });
+    const y = new Date(Date.now() + DEMO_SHIFT - 4 * 3600000 - 86400000);
+    yesterday = { dayKey: `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, "0")}-${String(y.getDate()).padStart(2, "0")}`, taken: 1, items: [plain("Reading, BIO 180 ch. 7", 20), plain("Lab report", 30), plain("Stats quiz", 20)] };
+    if (st !== "empty") night = { items: [H, O, plain("BIO 180 ch. 7", 20, 21 * 60), plain("Email Prof. Ruiz", 15)], taken: 0 };
+    if (st === "six") night.items.push(plain("Lab report", 30), plain("Stats quiz", 20));
+    if (st === "from") { sheetFrom = 19 * 60; linePick = { kind: "from", more: 0 }; }
     else if (st === "size") linePick = { kind: "size", g: 1 };
+    else if (st === "time") linePick = { kind: "time", g: 2, more: 0 };
     else if (st === "ticket-name") { picker = "task"; after = () => { const f = $("#task"); if (f) f.focus(); }; }
-    /* the first item dealt: running, with the close under the dial; the sheet raised mid-block; its done sheet */
-    else if (["running", "running-add", "done"].includes(st)) {
-      S = buildSession({ act: null, breakMin: 10, task: "History paper", focusMin: 30 }); S.serial = "0415"; S.taskId = "paper"; S.firstMove = "Claim for paragraph 2";
+    else if (st === "typing") { linePick = { kind: "end", draft: "lecture 15 30m" }; after = () => { const f = $("#linein"); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }; }
+    /* the first row dealt: running, the sheet under the dial; its done sheet */
+    else if (["running", "done"].includes(st)) {
+      S = buildSession({ act: null, breakMin: 10, task: "History paper", focusMin: 45 }); S.serial = "0415"; S.taskId = "paper"; S.firstMove = "Claim for paragraph 2";
       night.taken = 1; S.fromNight = 0;
-      S.startedAt = st === "done" ? vnow - S.durMs : vnow - 8 * 60000;
-      DEMO_SHIFT = shiftTo(20, st === "done" ? 23 : 1);
-      ledger.push(stubOf({ kind: "deal", blockLabel: "History paper", minutes: 30, taskId: "paper" }, "7:53pm"));
+      S.startedAt = st === "done" ? vnow - S.durMs : vnow - 12 * 60000;
+      DEMO_SHIFT = shiftTo(19, st === "done" ? 38 : 5);
+      ledger.push(stubOf({ kind: "deal", blockLabel: "History paper", minutes: 45, taskId: "paper" }, "6:53pm"));
       if (st === "done") sheet = { kind: "done", focusMe: true, notes: newNotes() };
-      if (st === "running-add") { linePick = { kind: "end", draft: "" }; sheet = { kind: "line", focusMe: true }; }
     }
     /* one done, the next on the ticket */
-    else if (st === "midnight") {
-      night.taken = 1; DEMO_SHIFT = shiftTo(20, 23); studied = 42;
-      ledger.push(stubOf({ kind: "deal", blockLabel: "History paper", minutes: 30, taskId: "paper" }, "7:53pm"), stubOf({ kind: "done", blockLabel: "History paper", minutes: 30, taskId: "paper" }, "8:23pm"));
+    else if (st === "next") {
+      night.taken = 1; DEMO_SHIFT = shiftTo(19, 41); studied = 57;
+      ledger.push(stubOf({ kind: "deal", blockLabel: "History paper", minutes: 45, taskId: "paper" }, "6:53pm"), stubOf({ kind: "done", blockLabel: "History paper", minutes: 45, taskId: "paper" }, "7:38pm"));
     }
   }
   else if (h === "ledger") { seedLedger(); requestAnimationFrame(() => requestAnimationFrame(() => { const t = $("#side-ledger"); if (t) t.scrollIntoView({ block: "start" }); })); }
@@ -4284,7 +4066,7 @@ window.pomodealApp = {
   session(doc) {
     if (!BE) return;
     /* the session ended (here or on another device): a done sheet over it goes too, since there is nothing left to finish */
-    if (!doc) { if (S && (!sheet || sheet.kind === "done" || sheet.kind === "line")) { S = null; sheet = null; linePick = null; lastSig = ""; render(); } return; }
+    if (!doc) { if (S && (!sheet || sheet.kind === "done")) { S = null; sheet = null; linePick = null; lastSig = ""; render(); } return; }
     /* a block change that came from the server (the scheduled boundary, or another device) turns the dial too */
     if (S && S.id === doc._id && doc.state.idx !== S.idx && S.blocks[S.idx]) { turnFrom = { type: S.blocks[S.idx].type, p: remaining() / S.durMs, label: title(S.blocks[S.idx].label) }; beat("turn"); if (doc.state.idx > S.idx) offerInstall(); }
     const extra = S && S.id === doc._id ? { serial: S.serial, justStarted: S.justStarted, with: S.with, firstMove: S.firstMove }
@@ -4307,13 +4089,23 @@ window.pomodealApp = {
    *  is done (`taken`) is the server's count, never the screen's own. */
   night(doc) {
     if (!BE) return;
-    const next = doc ? { items: doc.items, taken: doc.taken } : null;
+    const next = doc ? { items: doc.items, taken: doc.taken, ...(doc.from != null ? { from: doc.from } : {}) } : null;
     if (nightSeen && JSON.stringify(next) === JSON.stringify(nightDoc)) return;
     nightSeen = true; nightDoc = next; nightDue = true;
     /* it lands at the next draw (nightSync), never on an edit in progress or under the DEAL stamp */
     const a = document.activeElement;
     if (tab !== "now" || stamping || nightWrites || lineBusy() || (a && a.matches("#view input, #view textarea"))) return;
     lastSig = ""; render();
+  },
+  /** spec 018: yesterday's line ({ dayKey, items, taken }), or null: its sittings not taken are offered as "From <day>" */
+  yesterday(doc) {
+    if (!BE) return;
+    const next = doc ? { dayKey: doc.dayKey, taken: doc.taken, items: doc.items.map(it => ({ name: it.title, n: it.sittings, min: it.minutes, taskId: it.taskId || null })) } : null;
+    if (JSON.stringify(next) === JSON.stringify(yesterday)) return;
+    yesterday = next;
+    const a = document.activeElement;
+    if (tab !== "now" || S || stamping || lineBusy() || (a && a.matches("#view input, #view textarea"))) return;
+    render();
   },
   /** today's ledger from the server, newest first */
   ledger(entries) {
