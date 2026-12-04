@@ -116,6 +116,7 @@ The demo went through three council rounds before Chris chose (see ADR 0012). Th
 | --- | --- | --- | --- |
 | Day sheet build, round 1 | 7/10 | 7/10 | 6.5/10 |
 | Day sheet build, round 2 | 7.5/10 | 8/10 | 7.5/10 |
+| Day sheet build, round 3 | 8/10 | 8/10 | 7/10 |
 
 Built from the rounds:
 - Stop for now at the stamp's width, on the sheet's paper.
@@ -128,12 +129,14 @@ Built from the rounds:
 - A squared Done stamp.
 - A tighter desk rhythm.
 - A break left early reads "Back early from Reels" on the tape, with no "Early" tag.
+- After round 3, the last: Stop for now exactly the stamp's width; the day sheet isn't drawn behind Time's up; on a phone, "Not today" sits under the ticket row's name so the lengths keep one column; less air above the desk stage; Done lined up with the lengths.
 
 Left for Chris:
 - Rounding pencilled times to 5 minutes (one reviewer).
-- At 1440 by 900 the foot sits just under the fold.
+- At 1440 by 900 the foot ends at the fold; in a browser window (about 800 px tall) it is about 80 px under.
 - The desk running view's "Start with" wraps early.
 - The roll's to-scale overview of the whole night is gone, as chosen.
+- The art director held at 7: the ticket's row still reads a little like a selected table row, and the phone home is longer than before.
 
 ## Out of scope
 

@@ -697,7 +697,7 @@ main .runticket .note:has(.nl) { max-width: none; text-wrap: pretty; line-height
 .swatch.break { background: repeating-linear-gradient(135deg, var(--break-stripe) 0 1.5px, transparent 1.5px 5px), var(--break-base); }
 .note { font-size: 1.0625rem; color: var(--ink); text-align: center; min-height: 24px; text-wrap: balance; max-width: 32ch; }
 .note.go { color: var(--deal); font-weight: 700; }
-body.sheeted #view :is(.act, .rows) { visibility: hidden; }
+body.sheeted #view :is(.act, .rows, .sheetwrap) { visibility: hidden; }
 /* the halfway line on 45+ blocks: its own reserved slot, so the next step stays put and nothing jumps */
 .aside { font-size: .9375rem; color: var(--soft); text-align: center; min-height: 1.45em; margin-top: -4px; }
 .note .swatch { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; }
@@ -1051,7 +1051,10 @@ button.stubcard:hover { background: linear-gradient(var(--deal-tint), var(--deal
 .srow.sel { background: var(--card); }
 .srow .grip { visibility: hidden; overflow: hidden; }
 .srow .sout { display: none; }
-.srow.sel .sout { display: block; padding-left: 14px; }
+.srow.sel .sout { display: block; grid-column: 3; grid-row: 2; padding: 0 0 6px; margin-top: -6px; }
+.srow.sel .sout .textbtn { min-height: 30px; padding: 2px 0; }
+.srow > .grip { grid-area: 1 / 1; } .srow > .stm { grid-area: 1 / 2; } .srow > .snm { grid-area: 1 / 3; } .srow > .sln { grid-area: 1 / 4; } .srow > .sout { grid-area: 1 / 5; }
+.srow.sel > .sout { grid-area: 2 / 3; }
 .srow .sout .textbtn { min-height: 40px; padding: 6px 0; font-size: .875rem; }
 .srow button { background: none; border: none; padding: 0; margin: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .daysheet .stm { align-self: stretch; display: flex; align-items: center; font-family: var(--font-head); font-stretch: var(--wd-act); font-weight: 450; font-size: .9375rem; color: var(--pencil); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1064,6 +1067,7 @@ button.stubcard:hover { background: linear-gradient(var(--deal-tint), var(--deal
 .srow.done { cursor: default; }
 .srow .sdone { position: relative; display: inline-block; font-size: 1rem; padding: 3px 7px 2px; --tilt: -6deg; }
 .srow .sdone::before { border-radius: 2px; }
+.srow .sln:has(.sdone) { padding-right: 4px; }
 .sgap { display: grid; grid-template-columns: 0 64px minmax(0, 1fr); align-items: center; height: 22px; }
 .sgap .in { grid-column: 3; display: flex; align-items: center; gap: 8px; font-size: .75rem; color: var(--pencil); white-space: nowrap; }
 .sgap .band { width: min(80px, calc(var(--bm) * 4px)); height: 7px; border-radius: 2px; background: var(--hatch); flex: none; }
@@ -1248,7 +1252,7 @@ button.stubcard:hover { background: linear-gradient(var(--deal-tint), var(--deal
    (spec 018 retires spec 014's roll). Nothing in this block reaches a phone. */
 @media (min-width: 820px) {
   /* one line across the desk: the ticket and the tape start at the same height (--tapetop) */
-  :root { --tapetop: calc(50px + var(--stagetop) + clamp(8px, 3.5vh, 40px)); }
+  :root { --tapetop: calc(50px + var(--stagetop) + clamp(4px, 1vh, 12px)); }
   main:not(:has(> .runwrap)) { min-height: 0; padding-top: var(--tapetop); padding-bottom: 36px; }
   .tapeside { margin-top: var(--tapetop); max-height: calc(100vh - var(--tapetop) - 80px); max-height: calc(100dvh - var(--tapetop) - 80px); }
   body.live .tapeside { margin-top: max(56px, var(--tapetop)); max-height: calc(100dvh - max(56px, var(--tapetop)) - 40px); }
@@ -1291,7 +1295,9 @@ button.stubcard:hover { background: linear-gradient(var(--deal-tint), var(--deal
   .dshead h2 { font-size: 2.25rem; }
   .srow { grid-template-columns: 22px 92px minmax(0, 1fr) 112px 104px; min-height: 46px; }
   .srow .grip { visibility: visible; overflow: visible; }
-  .srow .sout, .srow.sel .sout { display: block; padding-left: 0; }
+  .srow .sout, .srow.sel .sout { display: block; padding: 0; margin: 0; }
+  .srow.sel > .sout { grid-area: 1 / 5; }
+  .srow.sel .sout .textbtn { min-height: 36px; padding: 6px 0; }
   .srow[data-srow] .grip { align-self: stretch; cursor: grab; opacity: 0; touch-action: none; background: radial-gradient(circle, var(--pencil) 1.3px, transparent 1.7px) 4px 50% / 6px 6px; background-repeat: repeat-y; background-size: 6px 6px; mask: linear-gradient(#000 0 0) center / 12px 18px no-repeat; -webkit-mask: linear-gradient(#000 0 0) center / 12px 18px no-repeat; }
   .srow .sout { justify-self: end; opacity: 0; }
   .srow .sout .textbtn { min-height: 36px; padding: 6px 0; font-size: .875rem; }
@@ -3502,6 +3508,7 @@ function bind() {
   on("#nevermind", () => dismiss());
   on("#endearly", () => stopNow());
   on("#stopnow", () => { stopNow(); focusTitle(); });
+  { const go = $("#sheet-root #go"), st = $("#sheet-root #stopnow"); if (go && st) st.style.width = `${go.offsetWidth}px`; }
   on("#pipbtn", () => { openPip(); });
   const bm = $("#bookmark"); if (bm) {
     fitLine(bm);
