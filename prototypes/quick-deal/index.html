@@ -293,9 +293,6 @@ p { margin: 0; }
 .bitem button.said { align-self: stretch; margin: 0; padding: 6px 0; border: none; background: none; text-align: left; overflow-wrap: anywhere; }
 @media (hover: hover) { .bitem button.said:hover .btitle { text-decoration: underline solid color-mix(in srgb, var(--ink) 45%, transparent) 1px; text-underline-offset: 4px; } }
 /* what the card used to say, now notes on the ticket */
-.ticket .stillhere { font-size: 1.0625rem; line-height: 1.35; color: var(--ink); margin-bottom: 2px; }
-.ticket .startw .still { font-family: var(--font-head); font-stretch: var(--wd-act); font-weight: 700; color: var(--ink); }
-.ticket .stillhere b { font-family: var(--font-head); font-stretch: var(--wd-act); font-weight: 700; font-size: 1.125rem; }
 .ticket .notes { display: flex; flex-direction: column; gap: 4px; margin-top: -4px; }
 .ticket .notes .startw { margin-top: 0; }
 .ticket .notes .prog { font-size: .9375rem; line-height: 1.35; color: var(--soft); }
@@ -1504,7 +1501,8 @@ function stubOf(e, t = clockStr(e.at)) {
     : `${m} more min of ${noAct(label) ? "your break" : label}`;
   const sub = e.kind === "deal" ? `${m} min of focus`
     : e.kind === "done" ? (big ? `${m} min on this big one` : `${m} min of focus`)
-    : e.kind === "end_early" ? (m ? (big ? `${m} min done on this big one` : `${m} min of focus done`) : TERMS.end_early)
+    /* spec 018: a sitting stopped for now reads like any other; the tape never says "Stopped" */
+    : e.kind === "end_early" ? (m ? (big ? `${m} min on this big one` : `${m} min of focus`) : "")
     : e.kind === "skip" ? (m ? `After ${m} min` : "Right at the start")
     : "";
   return { t, kind: e.kind, text, sub, note: e.intention || "", m, sid: e.sessionId };
@@ -1969,7 +1967,7 @@ function ticket(peek) {
     : `${lead} ${deal.act ? "then" : "Straight into"} <span class="nowrap">${tokF(p)} of</span> ${tokT(p)}`;
   /* what a big one's card used to say, as notes under its name */
   const sw = fc ? startOf(live) : "", prog = fc && !live.comeback ? progressText(live.progress) : "";
-  const notes = fc && (sw || prog || live.comeback) ? `<div class="notes">${live.comeback && !sw ? `<p class="stillhere"><b>It’s still here.</b></p>` : ""}${sw ? `<p class="startw">${live.comeback ? `<b class="still">It’s still here.</b> ` : ""}<span>Start with:</span> ${N(esc(moveText(sw)))}</p>` : ""}${prog ? `<p class="prog">${N(prog)}</p>` : ""}</div>` : "";
+  const notes = fc && (sw || prog) ? `<div class="notes">${sw ? `<p class="startw"><span>Start with:</span> ${N(esc(moveText(sw)))}</p>` : ""}${prog ? `<p class="prog">${N(prog)}</p>` : ""}</div>` : "";
   /* a comeback whose signed plan slipped offers a fresh one, on the ticket */
   const links = fc && live.offerRespread ? `<div class="tklinks"><button class="textbtn respread" data-respread="${esc(fc.id)}" aria-haspopup="dialog">Re-spread what’s left</button></div>` : "";
   /* R32: the two optional rows are phrases on the ticket, "About 2h" and "Mostly writing", with printed boxes to ink.
@@ -2008,7 +2006,8 @@ const lower = t => t.replace(/^([A-Z])(?=[a-z]*\b)/, c => c.toLowerCase());
 const stubTitle = e => ASKS[e.kind] ? e.text.replace(/ more min of /, " min of ").replace(/^(\d)/, "+$1") : e.text;
 const clockHtml = t => `${t.replace(/[ap]m$/, "")}<small>${t.slice(-2)}</small>`;
 /* a deal and the row that closed it (done, or Stop for now) are one sitting on the tape: one stub, from its start to its
-   end ("10:57am to 11:42am"). The running deal is the "now" stub ("2:12pm to now"). Asks and early ends stay their own. */
+   end ("10:57am to 11:42am"). The running deal is the "now" stub ("2:12pm to now"). Asks and early ends stay their own.
+   Spec 018: a sitting stopped for now is printed like one that was done, and one stopped before any focus isn't printed. */
 const CLOSES = { done: 1, end_early: 1 };
 function sittingRows() {
   const rows = [], open = new Map(), key = e => e.sid ?? "";
@@ -2016,21 +2015,22 @@ function sittingRows() {
     if (e.kind === "deal") { const r = { e, end: null }; rows.push(r); open.set(key(e), r); continue; }
     const r = CLOSES[e.kind] ? open.get(key(e)) : null;
     if (r) { r.end = e; open.delete(key(e)); continue; }
+    if (e.kind === "end_early") { if (e.m) rows.push({ e: { ...e, kind: "done" }, end: null }); continue; }
     rows.push({ e, end: null });
   }
+  for (let j = rows.length - 1; j >= 0; j--) if (rows[j].end && rows[j].end.kind === "end_early" && !rows[j].end.m) rows.splice(j, 1);
   /* the running deal's own row is the "now" stub */
   const live = S ? open.get(S.id ?? "") || null : null;
   return { rows: live ? rows.filter(r => r !== live) : rows, live };
 }
 /* what the tape totals: in the demo the screen's own count; live, the sittings the server has closed today */
 const studiedMin = () => BE ? ledger.reduce((a, e) => a + (CLOSES[e.kind] ? e.m || 0 : 0), 0) : studied;
-const stoppedSub = e => !e.m ? "Stopped before the focus" : `Stopped after ${e.m} min`;
 const sittingInner = (r, i) => !r.end ? stubInner(r.e, i)
-  : stubInner({ ...r.end, kind: "done", t: r.e.t, till: r.end.t, note: r.e.note, sub: r.end.kind === "end_early" ? stoppedSub(r.end) : r.end.sub }, i);
+  : stubInner({ ...r.end, kind: "done", t: r.e.t, till: r.end.t, note: r.e.note, sub: r.end.sub }, i);
 const stubInner = (e, i) => `<span class="t"><b>${clockHtml(e.t)}</b>${e.till ? `<span class="till">to <span class="num">${e.till.replace(/[ap]m$/, "")}</span><small>${e.till.slice(-2)}</small></span>` : ""}${e.kind === "deal" || e.kind === "done" ? "" : `<span class="stamp${PLAIN[e.kind] ? " plain" : ""}" style="--tilt:${TILTS[i % TILTS.length]}deg">${MARK[e.kind]}</span>`}</span><span class="what"><span class="row"><span class="title">${esc(stubTitle(e))}</span></span><em>${N(esc(e.sub || TERMS[e.kind]))}</em>${e.note ? `<em>First thing: ${N(esc(lower(e.note)))}${/[.?!]$/.test(e.note) ? "" : "."}</em>` : ""}</span>`;
 /* tonight's sample ledger. The intercept's "Last Reels deal" reads from it, so every screen tells the same story:
-   an hour on the history paper, stopped partway; a reading deal with its Reels break ended early, done; the next
-   round, kept going 10 more, done; then a TikTok deal, stopped in its break a minute ago. */
+   an hour on the history paper, stopped partway (41 min of focus); a reading deal with its Reels break ended early,
+   done; the next round, kept going 10 more, done; then a TikTok deal, stopped in its break a minute ago (not printed). */
 const SEED = [
   ["8:12pm", { kind: "deal", blockLabel: "History paper", minutes: 60, taskId: "paper" }],
   ["8:53pm", { kind: "end_early", blockLabel: "History paper", minutes: 41, taskId: "paper" }],
@@ -2062,8 +2062,6 @@ const startOf = c => { const np = c.comeback ? null : nextPiece(c.id); return (n
 /* the deal's length nearest a number of minutes */
 const oneLen = m => ALL_LENGTHS.reduce((a, x) => Math.abs(x - m) < Math.abs(a - m) ? x : a);
 function seat(c) { fromCard = { id: c.id, title: c.title, direct: true }; deal.focusMin = oneLen(knownOf(c).min); }
-/* the big ones arrive, or the ticket's is gone: the first one takes the ticket, unless the line says what is on it */
-function seatFirst() { if (!fromCard && !nightNext() && cards().length) seat(cards()[0]); }
 /* a new name answers on the ticket: the sentence is written again */
 function reink() { const t = document.querySelector("#ticket .sentence"); if (t && t.animate && !reduce) t.animate([{ opacity: .2, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "ease-out" }); }
 /* before home is drawn (state settles here, never while drawing): the ticket holds the front of the line. With no
@@ -2080,7 +2078,8 @@ function holdSitting(s) {
 function settleTicket() {
   const s = nightNext();
   if (s) { holdSitting(s); return; }
-  if (fromCard) { const c = cardById(fromCard.id); if (c) fromCard.title = c.title; else if (bigOneCards !== null) { fromCard = null; seatFirst(); } }
+  /* spec 018: nothing seats itself; a big one that is gone leaves the plain deal */
+  if (fromCard) { const c = cardById(fromCard.id); if (c) fromCard.title = c.title; else if (bigOneCards !== null) fromCard = null; }
   else if (!big.on) { const own = String(deal.task).trim().toLowerCase(), c = cards().find(x => x.title.toLowerCase() === own); if (c) seat(c); }
 }
 /* spec 008 "Weekly check-in": { key } while the question is up (the Sunday's day key), else null. Core decides when
@@ -2895,6 +2894,7 @@ function sheetBody() {
         <p class="rest" id="dealcost">${serial}<b>${N(rest)}</b></p>
       </div>
       <button class="primary" id="go">${nxt ? `Start ${esc(nameOf(nxt))}` : "Stop for now"}</button>
+      ${nxt ? `<button class="secondary" id="stopnow">Stop for now</button>` : ""}
       <button class="textbtn" id="ask2">Ask for ${N(5)} more minutes of ${esc(longName(b))}</button>`;
   } else if (sheet.kind === "done") {
     /* spec 010: the deal ran its full time. The ticket is stamped Done; a big one's two notes sit under it; then the
@@ -3701,6 +3701,7 @@ function bind() {
   on("#go", () => { if (S.blocks[S.idx + 1]) { nextBlock(); render(); } else { stopNow(); focusTitle(); } });
   on("#nevermind", () => dismiss());
   on("#endearly", () => stopNow());
+  on("#stopnow", () => { stopNow(); focusTitle(); });
   on("#pipbtn", () => { openPip(); });
   const bm = $("#bookmark"); if (bm) {
     fitLine(bm);
@@ -3936,7 +3937,7 @@ const SHORTCUTS = {
   1: () => $("#sheet-root .scrim:not(.leaving) button.term[data-term='0']"),
   2: () => $("#sheet-root .scrim:not(.leaving) button.term[data-term='1']"),
   m: () => $("#sheet-root .scrim:not(.leaving) #ask2"),
-  s: () => $("#endearly") || $("#sheet-root .scrim:not(.leaving) #donenow") || [...document.querySelectorAll("#sheet-root .scrim:not(.leaving) #go")].find(b => /^Stop/.test(b.textContent)),
+  s: () => $("#endearly") || $("#sheet-root .scrim:not(.leaving) #donenow") || $("#sheet-root .scrim:not(.leaving) #stopnow") || [...document.querySelectorAll("#sheet-root .scrim:not(.leaving) #go")].find(b => /^Stop/.test(b.textContent)),
 };
 document.addEventListener("keydown", e => {
   /* desk only, where the keycaps are printed: on a phone a stray key from a Bluetooth keyboard or a key-mapped switch
@@ -4033,7 +4034,7 @@ applyTheme(themeNow());
 $("#sp1").onclick = () => { speed = 1; $("#sp1").setAttribute("aria-pressed", "true"); $("#sp30").setAttribute("aria-pressed", "false"); };
 $("#sp30").onclick = () => { speed = 30; $("#sp30").setAttribute("aria-pressed", "true"); $("#sp1").setAttribute("aria-pressed", "false"); };
 $("#jump").onclick = () => { if (S) vnow = S.startedAt + S.durMs - 1000; };
-$("#reset").onclick = () => { fresh(); seatFirst(); mode = "start"; setTab("now"); history.replaceState(null, "", location.pathname); render(); };
+$("#reset").onclick = () => { fresh(); mode = "start"; setTab("now"); history.replaceState(null, "", location.pathname); render(); };
 
 /* ---------- clock loop: re-render only on structural change, update numbers in place ---------- */
 let lastSig = "", wasHeads = false;
@@ -4221,8 +4222,6 @@ function fromHash() {
   }
   else if (h === "ledger") { seedLedger(); requestAnimationFrame(() => requestAnimationFrame(() => { const t = $("#side-ledger"); if (t) t.scrollIntoView({ block: "start" }); })); }
   else if (h === "room") setTab("room");
-  /* with big ones open and no line, the first one is on the ticket */
-  seatFirst();
   lastSig = S ? signature() : ""; wasHeads = !!S && isHeads();
   render();
   if (after) after();
@@ -4271,11 +4270,9 @@ window.pomodealApp = {
   },
   /** all open big ones (comeback first, then newest worked): the names the ticket and the open end offer */
   bigOnes(list) {
-    const next = Array.isArray(list) ? list : [], same = bigOneCards && JSON.stringify(next) === JSON.stringify(bigOneCards), first = bigOneCards === null;
+    const next = Array.isArray(list) ? list : [], same = bigOneCards && JSON.stringify(next) === JSON.stringify(bigOneCards);
     bigOneCards = next;
-    const t = $("#ticket"), a = document.activeElement;
-    /* the first list: the first big one takes the ticket, unless the ticket is already in use (R30) or the line says what is on it */
-    if (first && !(t && !t.closest("[hidden]") && (picker || linePick || big.on || (a && t.contains(a))))) seatFirst();
+    const a = document.activeElement;
     /* a big one deleted or set aside elsewhere closes its menu; it leaves the ticket when home is next drawn (settleTicket) */
     if (panel && ["menu", "split", "spread"].includes(panel.kind) && !cardById(panel.id)) panel = null;
     if (same || tab !== "now" || S || mode !== "start" || stamping) return;
