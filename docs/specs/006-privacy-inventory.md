@@ -112,6 +112,8 @@ Tonight's line (spec 012, reworked by spec 017): one row per member per local da
 | items[].title | Up to 6 item names, 1 to 80 characters each (coursework text, like a big one's title) | Print the night and name each sitting | The student, Chris; never sent to AI or a push | Same | Same |
 | items[].taskId | The big one an item names, optional | Start its sittings on that big one | The student, Chris | Same | Deleting the big one clears it; the cleanup |
 | items[].sittings, items[].minutes | The item's size: one sitting of any length a deal can be (5 to 60 minutes), or 2 or 3 sittings of 30 or 45 minutes | Lay out the night | The student, Chris | Same | Same |
+| items[].at | A pinned start time for the item, in minutes from the study day's midnight, optional; no text (spec 018) | Pencil the day's times on the sheet | The student, Chris | Same | Same |
+| from | "Starting around": when the student means to start that day, in minutes from the study day's midnight, optional; no text (spec 018) | Pencil the day's times on the sheet | The student, Chris | Same | Same |
 | taken | How many sittings are done or running (a deal stopped early gives its sitting back) | Know which sitting is next on every device | The student, Chris | Same | Same |
 | printedAt | When the line was last saved | Ordering and support | Chris | Same | Same |
 

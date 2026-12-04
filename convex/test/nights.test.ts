@@ -272,3 +272,30 @@ describe("deleting and sweeping", () => {
     expect((await allNights(t)).map((n) => n.dayKey).sort()).toEqual([key(2), key(1), key(0)]);
   });
 });
+
+describe("times on the sheet (spec 018)", () => {
+  test("pins and the day's start are saved and read back", async () => {
+    const t = newT();
+    const m = await makeMember(t, "Ada");
+    const items = [history, { ...orgo, at: 1260 }];
+    await m.as.mutation(api.nights.print, { dayKey: DAY, items, from: 1140 });
+    expect(await tonight(m)).toMatchObject({ items, from: 1140 });
+  });
+
+  test("a night printed without times reads as before, and a reprint can drop the start", async () => {
+    const t = newT();
+    const m = await makeMember(t, "Ada");
+    await m.as.mutation(api.nights.print, { dayKey: DAY, items: [history], from: 1140 });
+    await m.as.mutation(api.nights.print, { dayKey: DAY, items: [history], keepTaken: true });
+    const n = await tonight(m);
+    expect(n!.from).toBeUndefined();
+    expect(n!.items[0].at).toBeUndefined();
+  });
+
+  test("a time off the sheet is refused", async () => {
+    const t = newT();
+    const m = await makeMember(t, "Ada");
+    expect(await codeOf(m.as.mutation(api.nights.print, { dayKey: DAY, items: [{ ...orgo, at: 1681 }] }))).toBe("BAD_NIGHT");
+    expect(await codeOf(m.as.mutation(api.nights.print, { dayKey: DAY, items: [orgo], from: 12.5 }))).toBe("BAD_NIGHT");
+  });
+});

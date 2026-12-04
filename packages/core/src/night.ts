@@ -8,6 +8,8 @@ import { FOCUS_LENGTHS, breakBetween, type QuickDeal } from "./session";
 export const NIGHT_SIZES: readonly (readonly [number, number])[] = [[1, 15], [1, 20], [1, 30], [1, 45], [2, 30], [2, 45], [3, 30], [3, 45]];
 export const NIGHT_MAX_ITEMS = 6;
 export const NIGHT_TITLE_MAX = 80;
+/** Spec 018: times on the sheet are minutes from the study day's local midnight, up to 4am the next morning. */
+export const NIGHT_LAST_MIN = 28 * 60;
 /** A bare trailing number is a size only when it is one of these ("orgo set 4" keeps its 4). */
 const BARE_SIZES = [15, 20, 30, 45, 60, 90, 120];
 /** A name typed without a size gets this one, unless the name it matched brings its own. */
@@ -20,6 +22,8 @@ export interface NightItem<Id extends string = string> {
   minutes: number;
   /** a big one's next piece when the item was typed; not stored */
   piece?: string;
+  /** spec 018: a pinned start, minutes from the study day's midnight */
+  at?: number;
 }
 
 export interface Sitting<Id extends string = string> {
@@ -121,15 +125,48 @@ export function nightRound(s: SessionState, next: Sitting): QuickDeal {
   return { activity: first.type === "break" ? first.label : "Your pick", breakMin: breakBetween(chosen, 0), task: next.title, focusMin: next.minutes };
 }
 
+/** A row's time on the sheet: where it's pencilled (or pinned), and the break and free time before it. */
+export interface PencilRow {
+  at: number;
+  pinned: boolean;
+  breakMin: number;
+  freeMin: number;
+}
+
+/**
+ * Spec 018: the sheet's pencilled times. From `startMin` (rounded up to 5), each row starts when the one before it and
+ * the break between rounds are done, or at its pin if that is later. A pin earlier than that is still shown, and the row
+ * starts when it can. A row of several sittings lasts them and the breaks between them. `endMin` is when the last ends.
+ */
+export function pencilTimes(
+  items: readonly Pick<NightItem, "sittings" | "minutes" | "at">[],
+  startMin: number,
+): { rows: PencilRow[]; endMin: number } {
+  let cursor = Math.ceil(startMin / 5) * 5;
+  const rows: PencilRow[] = [];
+  items.forEach((it, i) => {
+    const breakMin = i === 0 ? 0 : breakBetween(items[i - 1].minutes, 0);
+    const ready = cursor + breakMin;
+    const begins = it.at === undefined ? ready : Math.max(ready, it.at);
+    rows.push({ at: it.at ?? ready, pinned: it.at !== undefined, breakMin, freeMin: begins - ready });
+    cursor = begins + it.sittings * it.minutes + (it.sittings - 1) * breakBetween(it.minutes, 0);
+  });
+  return { rows, endMin: cursor };
+}
+
+const timeOk = (m: number | undefined) => m === undefined || (Number.isInteger(m) && m >= 0 && m <= NIGHT_LAST_MIN);
+
 /** Why a night can't be printed, or null. Convex calls this before storing one. */
-export function nightProblem(input: { items: readonly Pick<NightItem, "title" | "sittings" | "minutes">[] }): string | null {
+export function nightProblem(input: { items: readonly Pick<NightItem, "title" | "sittings" | "minutes" | "at">[]; from?: number }): string | null {
   const { items } = input;
+  if (!timeOk(input.from)) return "That time isn't on the sheet";
   if (items.length < 1) return "Tonight needs something in it";
   if (items.length > NIGHT_MAX_ITEMS) return `Tonight holds ${NIGHT_MAX_ITEMS} things at most`;
   for (const it of items) {
     const len = [...it.title.trim()].length;
     if (len < 1 || len > NIGHT_TITLE_MAX || it.title !== it.title.trim()) return "That name doesn't fit";
     if (!nightSizeOk(it.sittings, it.minutes)) return "That size isn't on offer";
+    if (!timeOk(it.at)) return "That time isn't on the sheet";
   }
   return null;
 }

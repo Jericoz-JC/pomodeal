@@ -22,18 +22,18 @@ const doneOf = (items: { title: string; sittings: number; minutes: number }[], t
   sittingsOf(items).slice(0, taken).map((s) => `${s.minutes}:${s.title}`).join("\n");
 
 /**
- * Saves tonight's line: replaces the day's night with `items`, nothing taken yet. With `keepTaken` (every change
+ * Saves tonight's line (spec 018: the day sheet, with its pins and "Starting around" `from`): replaces the day's night with `items`, nothing taken yet. With `keepTaken` (every change
  * once the line exists) the sittings already taken stay taken; they must still lead the line unchanged, or someone
  * changed it on another device first. `night_printed` is logged once, on the day's first write (spec 017: the line
  * is saved on every change, so a row per write would count edits, not nights).
  */
 export const print = mutation({
-  args: { dayKey: v.string(), items: v.array(nightItem), keepTaken: v.optional(v.boolean()) },
+  args: { dayKey: v.string(), items: v.array(nightItem), from: v.optional(v.number()), keepTaken: v.optional(v.boolean()) },
   returns: v.null(),
-  handler: async (ctx, { dayKey, items, keepTaken }) => {
+  handler: async (ctx, { dayKey, items, from, keepTaken }) => {
     const user = await requireMember(ctx);
     checkDayKey(dayKey);
-    const problem = nightProblem({ items });
+    const problem = nightProblem({ items, from });
     if (problem) throw new ConvexError({ code: "BAD_NIGHT", message: problem });
     for (const it of items) if (it.taskId) await ownTask(ctx, user, it.taskId);
     const old = await nightOf(ctx, user._id, dayKey);
@@ -44,7 +44,7 @@ export const print = mutation({
         throw new ConvexError({ code: "NIGHT_CHANGED", message: "Tonight changed on another device." });
       }
     }
-    const row = { userId: user._id, dayKey, items, taken, printedAt: Date.now() };
+    const row = { userId: user._id, dayKey, items, ...(from === undefined ? {} : { from }), taken, printedAt: Date.now() };
     if (old) await ctx.db.replace("nights", old._id, row);
     else await ctx.db.insert("nights", row);
     if (!old) await logEvent(ctx, user._id, "night_printed", { count: items.length });
