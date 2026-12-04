@@ -108,6 +108,33 @@ Never: "plan", "schedule", "agenda", "to-do", "queue", "overdue", "missed", "beh
 | A session left open past 4am | Closes 30 min after its block's end like any other |
 | Two devices | As spec 017: the server's line wins |
 
+## Design rounds
+
+The demo went through three council rounds before Chris chose (see ADR 0012). The build then went through these:
+
+| Change | Designer | Primary user | Taste |
+| --- | --- | --- | --- |
+| Day sheet build, round 1 | 7/10 | 7/10 | 6.5/10 |
+| Day sheet build, round 2 | 7.5/10 | 8/10 | 7.5/10 |
+
+Built from the rounds:
+- Stop for now at the stamp's width, on the sheet's paper.
+- The room line after the sheet.
+- "Start with" inline on a desk, and not repeated on the ticket's own row.
+- No "then N min free".
+- "Not today" on the ticket's row on a phone.
+- Break bands to scale.
+- The ticket's row on the ticket's paper.
+- A squared Done stamp.
+- A tighter desk rhythm.
+- A break left early reads "Back early from Reels" on the tape, with no "Early" tag.
+
+Left for Chris:
+- Rounding pencilled times to 5 minutes (one reviewer).
+- At 1440 by 900 the foot sits just under the fold.
+- The desk running view's "Start with" wraps early.
+- The roll's to-scale overview of the whole night is gone, as chosen.
+
 ## Out of scope
 
 A calendar ("Day") view (the council chose the table), the roll, planning another day, drag to reorder on a phone, partial minutes on a row ("18 of 30 min").
