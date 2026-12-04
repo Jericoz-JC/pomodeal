@@ -57,9 +57,10 @@ Spec 016. One row holding the sign-up mode, the brake's limits and when it last 
 | state.idx, startedAt, durMs | Current block, start time, length | Compute time from stored start | The student, Chris | Kept as history | Chris on request |
 | state.askCount, debt, bonusOffered | Negotiation state | Apply the rules | The student, Chris | Kept as history | Chris on request |
 | state.version | Counter bumped on every change; scheduled pushes check it (spec 008; stored from Task 7, optional on older sessions) | Stop stale pushes firing | Chris | Kept as history | Chris on request |
-| state.scheduledIds | Ids of scheduled push functions (spec 008; stored from Task 13, optional on older sessions) | Cancel old schedules | Chris | Cleared when the session ends | Chris on request |
+| state.scheduledIds | Ids of scheduled push functions and, from spec 018, the session's auto-close (spec 008; stored from Task 13, optional on older sessions) | Cancel old schedules | Chris | Cleared when the session ends | Chris on request |
 | status | running or ended | Find the active session | The student, Chris | Kept as history | Chris on request |
 | fromNight, nightDay | Which sitting of which day's line this deal took: a position and a local date key, no text (spec 017; optional) | Give the sitting back when the deal stops early, so "Stop for now" keeps your place | The student, Chris | Kept as history | Chris on request |
+| dayKey | The local date key of the study day the deal started on, no text (spec 018; optional) | A session left open closes itself 30 min after its block's time is up and credits its big one on that day | The student, Chris | Kept as history | Chris on request |
 | createdAt | When it began | Ordering | The student, Chris | Kept as history | Chris on request |
 | taskId | The big one this session belongs to (spec 008) | Task-scoped history | The student, Chris | Kept as history | Unlinked when the big one is deleted |
 | notedIdx | Index of the last focus block whose block-end notes (bookmark, done) were handled (spec 008) | Make block-end notes idempotent | Chris | Kept as history | Chris on request |

@@ -4,7 +4,7 @@ import { v } from "convex/values";
 import { internal } from "../_generated/api";
 import type { Doc, Id } from "../_generated/dataModel";
 import type { MutationCtx } from "../_generated/server";
-import { pushTimes } from "../../packages/core/src";
+import { autoCloseAt, pushTimes } from "../../packages/core/src";
 
 type SessionState = Doc<"sessions">["state"];
 
@@ -33,8 +33,8 @@ async function cancelPending(ctx: MutationCtx, ids: Id<"_scheduled_functions">[]
 }
 
 /**
- * Cancels the session's scheduled pushes and schedules `push.fire` for the current block's heads-up and end,
- * tagged with `state.version`. Stores and returns the new ids.
+ * Cancels the session's scheduled jobs and schedules `push.fire` for the current block's heads-up and end, and
+ * `sessions.autoClose` 30 min after it (spec 018), all tagged with `state.version`. Stores and returns the new ids.
  */
 export async function reschedule(
   ctx: MutationCtx,
@@ -48,11 +48,12 @@ export async function reschedule(
   for (const { kind, at } of pushTimes(state, now)) {
     ids.push(await ctx.scheduler.runAt(at, internal.push.fire, { sessionId, version, kind }));
   }
+  ids.push(await ctx.scheduler.runAt(Math.max(now, autoCloseAt(state)), internal.sessions.autoClose, { sessionId, version }));
   await ctx.db.patch(sessionId, { state: { ...state, scheduledIds: ids } });
   return ids;
 }
 
-/** For a session that ended: cancels its pushes and schedules none. */
+/** For a session that ended: cancels its pushes and its auto-close, and schedules none. */
 export async function cancelPushes(ctx: MutationCtx, sessionId: Id<"sessions">, state: SessionState): Promise<void> {
   await cancelPending(ctx, state.scheduledIds);
   await ctx.db.patch(sessionId, { state: { ...state, scheduledIds: [] } });

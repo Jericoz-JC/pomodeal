@@ -119,6 +119,8 @@ export default defineSchema({
     // Spec 017: the sitting of tonight's line this deal took, so stopping early can give it back. No text.
     fromNight: v.optional(v.number()),
     nightDay: v.optional(v.string()),
+    // Spec 018: the study day the deal started on, so a session that closes itself credits its big one that day.
+    dayKey: v.optional(v.string()),
   })
     .index("by_userId_and_status", ["userId", "status"])
     .index("by_taskId", ["taskId"])

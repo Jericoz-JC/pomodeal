@@ -1,9 +1,9 @@
-import { mutation, query } from "./_generated/server";
+import { internalMutation, mutation, query } from "./_generated/server";
 import { ConvexError, v, type Infer } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import {
-  addWorkedDay, advance, applyBonus, applyTerm, buildSession, canOfferBonus, dealEntry, dealProblem, endEntry, endSession, focusMinutesDone,
+  addWorkedDay, advance, applyBonus, applyTerm, buildSession, canOfferBonus, dealEntry, dealProblem, endEntry, endSession, endsAt, focusMinutesDone,
   makeOffer, openTerms, repayDebt, skipEntry, type LedgerEntry,
 } from "../packages/core/src";
 import { currentMember, requireMember } from "./lib/members";
@@ -136,6 +136,7 @@ export async function startSession(
     status: "running",
     createdAt: now,
     ...(taskId ? { taskId } : {}),
+    ...(dayKey ? { dayKey } : {}),
   });
   const session = { _id: sessionId, userId: user._id, taskId };
   await log(ctx, session, dealEntry(state, now, await bigOneTitle(ctx, session)));
@@ -248,6 +249,23 @@ export const end = mutation({
     checkDayKey(dayKey);
     const { s } = await ownSession(ctx, sessionId);
     await stop(ctx, s, Date.now(), dayKey);
+  },
+});
+
+/**
+ * Spec 018: a session nobody closed closes itself 30 min after its current block's time is up (scheduled with the
+ * block's pushes, see `reschedule`). It stops as "Stop for now" would have at the block's end, so a focus that ran
+ * its time is `done` and credited, and a deal left in its break gives its sitting back. A newer state, or a session
+ * already ended, makes the job do nothing.
+ */
+export const autoClose = internalMutation({
+  args: { sessionId: v.id("sessions"), version: v.number() },
+  returns: v.null(),
+  handler: async (ctx, { sessionId, version }) => {
+    const s = await ctx.db.get(sessionId);
+    if (!s || s.status !== "running" || (s.state.version ?? 0) !== version) return null;
+    await stop(ctx, s, Math.min(Date.now(), endsAt(s.state)), s.dayKey ?? s.nightDay);
+    return null;
   },
 });
 
