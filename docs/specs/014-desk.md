@@ -1,6 +1,8 @@
 # Spec 014: The desk
 
 Status: prototype on branch `claude/desk-overhaul-e0a655` (from `claude/day-planner-b00906`). Not merged. Owner: Chris.
+**Superseded in part by [spec 018](018-the-day-sheet.md) (Dec 4):** the roll is gone; the day sheet's time column under the ticket does its job. The ticket and tape layout stays.
+
 Builds on: the desk and the tape (009), the look (011), tonight in a line (012), dark with the lamp off (013).
 
 ## Why

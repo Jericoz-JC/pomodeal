@@ -6,7 +6,7 @@ import { ConvexError } from "convex/values";
 import { createClient } from "@workos-inc/authkit-js";
 import { api } from "../../../convex/_generated/api";
 import type { Doc, Id } from "../../../convex/_generated/dataModel";
-import { cardsFor, msToNextStudyDay, proposeSpread, shouldAskCheckIn, splitSlots, studyDayKey, studyDayStart, weekKey, type BigOneCardRow, type Piece, type SpreadDay, type TaskType } from "../../../packages/core/src";
+import { addDays, cardsFor, msToNextStudyDay, proposeSpread, shouldAskCheckIn, splitSlots, studyDayKey, studyDayStart, weekKey, type BigOneCardRow, type Piece, type SpreadDay, type TaskType } from "../../../packages/core/src";
 import { mountGate, type GateState, type Provider } from "./gate";
 import { enablePush, pushConfigured, pushSupported, type PushResult } from "./push";
 
@@ -151,14 +151,16 @@ interface LiveApp {
   /** The Sunday's day key while the weekly question is due (and not skipped on this device), else null. */
   weekCheckin(weekKey: string | null): void;
   /** spec 017: today's line as the server stores it (the night for today's study day), or null. The screens follow it. */
-  night(doc: { items: NightRow[]; taken: number } | null): void;
+  night(doc: { items: NightRow[]; taken: number; from?: number } | null): void;
+  /** spec 018: yesterday's line, for its sittings not taken ("From Friday, …"), or null. `dayKey` names the day. */
+  yesterday(doc: { dayKey: string; items: NightRow[]; taken: number } | null): void;
   /** What this device can do: Web Push in this tab, opened from the Home Screen, an iPhone Safari tab; and whether the
    *  server offers "Suggest pieces" (api.ai.enabled, so it is sent again whenever that changes). */
   env(e: { pushSupported: boolean; installed: boolean; iosSafari: boolean; aiSuggest: boolean }): void;
 }
 interface DealArgs { act: string | null; breakMin: number; task: string; focusMin: number }
 /** spec 017: one item of tonight's line, as nights.print stores it */
-interface NightRow { title: string; taskId?: string; sittings: number; minutes: number }
+interface NightRow { title: string; taskId?: string; sittings: number; minutes: number; at?: number }
 /** What the split and spread sheets need about one big one, read from the open-tasks subscription (no refetch). */
 interface PlanTask { taskType?: TaskType; gutMin?: number; openTermsMin: number | null; pieces: Piece[]; dueDay?: string; spreadSignedAt?: number; slots: string[] }
 /** The result of a save or a signature: the server's own words when it refused. */
@@ -185,8 +187,9 @@ interface Backend {
   startFromCard(taskId: string, deal: DealArgs, fromNight?: number): void;
   /** spec 017: the write for every change to tonight's line: the whole line, for today's study day. The day's first
    *  write goes without `keepTaken`; later ones carry it, so the sittings already done stay done. Resolves once the
-   *  server's copy reflects it: true when stored, false when refused (it changed on another device first). Never throws. */
-  printNight(items: NightRow[], keepTaken?: boolean): Promise<boolean>;
+   *  server's copy reflects it: true when stored, false when refused (it changed on another device first). Never throws.
+   *  spec 018: `from` is "Starting around" and each item's `at` its pin, both minutes from the study day's midnight. */
+  printNight(items: NightRow[], keepTaken?: boolean, from?: number): Promise<boolean>;
   /** spec 017: the line is back to the ticket alone with nothing done: the day's night is deleted. Never throws. */
   clearNight(): Promise<boolean>;
   blockNotes(fromIdx: number, bookmark: string | undefined, done: boolean): void;
@@ -270,10 +273,15 @@ function goLive(convex: ConvexClient) {
         .then((r) => syncClock(sentAt, r.serverNow))
         .catch(report("startFromCard"));
     },
-    printNight: (items, keepTaken) => {
+    printNight: (items, keepTaken, from) => {
       // only the stored fields; after a refused write (changed on another device) the screens show the subscription's copy again
-      const rows = items.map((it) => ({ title: it.title, sittings: it.sittings, minutes: it.minutes, ...(it.taskId ? { taskId: it.taskId as Id<"tasks"> } : {}) }));
-      return convex.mutation(api.nights.print, { dayKey: dayKey(), items: rows, ...(keepTaken ? { keepTaken: true } : {}) })
+      const rows = items.map((it) => ({
+        title: it.title, sittings: it.sittings, minutes: it.minutes,
+        ...(it.taskId ? { taskId: it.taskId as Id<"tasks"> } : {}), ...(it.at !== undefined ? { at: it.at } : {}),
+      }));
+      return convex.mutation(api.nights.print, {
+        dayKey: dayKey(), items: rows, ...(from !== undefined ? { from } : {}), ...(keepTaken ? { keepTaken: true } : {}),
+      })
         .then(() => true, (e: unknown) => { report("printNight")(e); return false; });
     },
     clearNight: () => convex.mutation(api.nights.clear, { dayKey: dayKey() }).then(() => true, (e: unknown) => { report("clearNight")(e); return false; }),
@@ -392,10 +400,17 @@ function goLive(convex: ConvexClient) {
   convex.onUpdate(api.checkIns.joinedAt, {}, (j) => { joinedAt = j; pushWeek(); });
   convex.onUpdate(api.checkIns.lastWeekKey, {}, (k) => { lastWeek = k; pushWeek(); });
   // Tonight's line (spec 017): the night stored for today's study day, subscribed again when the next one starts.
+  // Spec 018: yesterday's line too, for its sittings not taken; the server keeps it until the sweep.
   let dropNight: (() => void) | null = null;
+  let dropYesterday: (() => void) | null = null;
   const watchNight = () => {
     dropNight?.();
-    dropNight = convex.onUpdate(api.nights.tonight, { dayKey: dayKey() }, (doc) => app.night(doc ? { items: doc.items, taken: doc.taken } : null));
+    dropYesterday?.();
+    dropNight = convex.onUpdate(api.nights.tonight, { dayKey: dayKey() }, (doc) =>
+      app.night(doc ? { items: doc.items, taken: doc.taken, ...(doc.from !== undefined ? { from: doc.from } : {}) } : null));
+    const yKey = addDays(dayKey(), -1);
+    dropYesterday = convex.onUpdate(api.nights.tonight, { dayKey: yKey }, (doc) =>
+      app.yesterday(doc ? { dayKey: yKey, items: doc.items, taken: doc.taken } : null));
   };
   watchNight();
   const newDay = () => { watchToday(); pushCards(); pushWeek(); watchNight(); };

@@ -29,7 +29,7 @@ test("after start then ask there is exactly one pending heads-up and one block-e
   const { as } = await makeMember(t, "Ada");
   const { sessionId } = await as.mutation(api.sessions.start, { deal });
   const first = await t.run((ctx) => ctx.db.get(sessionId));
-  expect(first!.state.scheduledIds).toHaveLength(2);
+  expect(first!.state.scheduledIds).toHaveLength(3); // heads-up, block end, auto-close (spec 018)
 
   await as.mutation(api.sessions.ask, { sessionId, pick: "override" });
   const fires = await jobs(t, "push:fire");
@@ -38,7 +38,9 @@ test("after start then ask there is exactly one pending heads-up and one block-e
 
   // the first start's ids were cancelled and are gone from the session
   const s = await t.run((ctx) => ctx.db.get(sessionId));
-  expect(s!.state.scheduledIds!.sort()).toEqual(fires.map((j) => j._id).sort());
+  const closes = await jobs(t, "sessions:autoClose");
+  expect(closes.map((j) => j.args[0])).toEqual([{ sessionId, version: 2 }]);
+  expect(s!.state.scheduledIds!.sort()).toEqual([...fires, ...closes].map((j) => j._id).sort());
   for (const id of first!.state.scheduledIds!) expect(s!.state.scheduledIds).not.toContain(id);
   expect(await jobs(t, "push:fire", "canceled")).toHaveLength(2);
 });

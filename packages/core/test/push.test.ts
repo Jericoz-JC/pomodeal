@@ -1,6 +1,6 @@
 // Spec 008 "Push": the words on a block-boundary push and the declarative payload around them.
 import { describe, expect, it } from "vitest";
-import { advance, buildSession, notificationFromPush, pushBody, pushPayload, type SessionState } from "../src";
+import { AUTO_CLOSE_MS, advance, autoCloseAt, buildSession, notificationFromPush, pushBody, pushPayload, type SessionState } from "../src";
 
 const T0 = 1_700_000_000_000;
 const deal = (focusMin: number, activity: string | null = "Reels") => ({ activity, breakMin: 10, task: "BIO 180 ch. 7", focusMin });
@@ -113,5 +113,17 @@ describe("service worker notification", () => {
     expect(notificationFromPush("not json")).toBeNull();
     expect(notificationFromPush({ web_push: 8030 })).toBeNull();
     expect(notificationFromPush({ notification: { title: "Pomodeal" } })).toBeNull();
+  });
+});
+
+describe("auto-close", () => {
+  it("a session left open closes 30 min after its current block's time is up", () => {
+    expect(AUTO_CLOSE_MS).toBe(30 * 60_000);
+    expect(autoCloseAt({ startedAt: 0, durMs: 25 * 60_000 })).toBe(55 * 60_000);
+  });
+
+  it("moves with the block: in the focus it's the focus's end plus 30", () => {
+    const s = at(buildSession(deal(45), T0, 1), 1);
+    expect(autoCloseAt(s)).toBe(T0 + 45 * 60_000 + AUTO_CLOSE_MS);
   });
 });

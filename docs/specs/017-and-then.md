@@ -1,6 +1,8 @@
 # Spec 017: And then
 
 Status: building on branch `claude/friendly-johnson-t4ny5v`. Owner: Chris. Decision record: [ADR 0010](../decisions/0010-tonight-is-one-line.md).
+**Superseded in part by [spec 018](018-the-day-sheet.md) (Dec 4):** tonight is drawn as a sheet of rows under the ticket, not as the ticket's sentence. "After that, …", the "you're done" open end, "Just this one" and the phone strip are gone; "Not tonight" is "Not today". The one-way-in rule, the line model and the name field stay.
+
 Replaces the flow of spec 012 (tonight in a line) and the home lines of spec 015 (the standing ticket). Their look, parser, sizes, tape rows, roll and jobs sheet stay.
 
 ## Why

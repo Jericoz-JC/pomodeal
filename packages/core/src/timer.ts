@@ -42,6 +42,14 @@ export function endsAt(s: Pick<SessionState, "startedAt" | "durMs">): number {
   return s.startedAt + s.durMs;
 }
 
+/** Spec 018: a session nobody closed closes itself this long after its current block's time is up. */
+export const AUTO_CLOSE_MS = 30 * 60_000;
+
+/** When a session left open closes itself, as if stopped at the block's end. */
+export function autoCloseAt(s: Pick<SessionState, "startedAt" | "durMs">): number {
+  return endsAt(s) + AUTO_CLOSE_MS;
+}
+
 /** A silent line under the dial for 3 min after the midpoint of a focus block of 45+. Never a sound or a sheet. */
 export function isHalfway(s: Pick<SessionState, "blocks" | "idx" | "startedAt" | "durMs">, now: number): boolean {
   if (s.blocks[s.idx]?.type !== "focus" || s.durMs < LONG_BLOCK_MS) return false;
