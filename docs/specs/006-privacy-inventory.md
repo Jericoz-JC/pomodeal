@@ -57,9 +57,10 @@ Spec 016. One row holding the sign-up mode, the brake's limits and when it last 
 | state.idx, startedAt, durMs | Current block, start time, length | Compute time from stored start | The student, Chris | Kept as history | Chris on request |
 | state.askCount, debt, bonusOffered | Negotiation state | Apply the rules | The student, Chris | Kept as history | Chris on request |
 | state.version | Counter bumped on every change; scheduled pushes check it (spec 008; stored from Task 7, optional on older sessions) | Stop stale pushes firing | Chris | Kept as history | Chris on request |
-| state.scheduledIds | Ids of scheduled push functions (spec 008; stored from Task 13, optional on older sessions) | Cancel old schedules | Chris | Cleared when the session ends | Chris on request |
+| state.scheduledIds | Ids of scheduled push functions and, from spec 018, the session's auto-close (spec 008; stored from Task 13, optional on older sessions) | Cancel old schedules | Chris | Cleared when the session ends | Chris on request |
 | status | running or ended | Find the active session | The student, Chris | Kept as history | Chris on request |
 | fromNight, nightDay | Which sitting of which day's line this deal took: a position and a local date key, no text (spec 017; optional) | Give the sitting back when the deal stops early, so "Stop for now" keeps your place | The student, Chris | Kept as history | Chris on request |
+| dayKey | The local date key of the study day the deal started on, no text (spec 018; optional) | A session left open closes itself 30 min after its block's time is up and credits its big one on that day | The student, Chris | Kept as history | Chris on request |
 | createdAt | When it began | Ordering | The student, Chris | Kept as history | Chris on request |
 | taskId | The big one this session belongs to (spec 008) | Task-scoped history | The student, Chris | Kept as history | Unlinked when the big one is deleted |
 | notedIdx | Index of the last focus block whose block-end notes (bookmark, done) were handled (spec 008) | Make block-end notes idempotent | Chris | Kept as history | Chris on request |
@@ -111,6 +112,8 @@ Tonight's line (spec 012, reworked by spec 017): one row per member per local da
 | items[].title | Up to 6 item names, 1 to 80 characters each (coursework text, like a big one's title) | Print the night and name each sitting | The student, Chris; never sent to AI or a push | Same | Same |
 | items[].taskId | The big one an item names, optional | Start its sittings on that big one | The student, Chris | Same | Deleting the big one clears it; the cleanup |
 | items[].sittings, items[].minutes | The item's size: one sitting of any length a deal can be (5 to 60 minutes), or 2 or 3 sittings of 30 or 45 minutes | Lay out the night | The student, Chris | Same | Same |
+| items[].at | A pinned start time for the item, in minutes from the study day's midnight, optional; no text (spec 018) | Pencil the day's times on the sheet | The student, Chris | Same | Same |
+| from | "Starting around": when the student means to start that day, in minutes from the study day's midnight, optional; no text (spec 018) | Pencil the day's times on the sheet | The student, Chris | Same | Same |
 | taken | How many sittings are done or running (a deal stopped early gives its sitting back) | Know which sitting is next on every device | The student, Chris | Same | Same |
 | printedAt | When the line was last saved | Ordering and support | Chris | Same | Same |
 

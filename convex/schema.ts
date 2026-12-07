@@ -36,6 +36,7 @@ export const nightItem = v.object({
   taskId: v.optional(v.id("tasks")), // the big one it names; cleared when that is deleted
   sittings: v.number(),
   minutes: v.number(),
+  at: v.optional(v.number()), // spec 018: a pinned start, minutes from the study day's midnight
 });
 
 /** Spec 008 "events.kind". Events never hold typed text. */
@@ -119,6 +120,8 @@ export default defineSchema({
     // Spec 017: the sitting of tonight's line this deal took, so stopping early can give it back. No text.
     fromNight: v.optional(v.number()),
     nightDay: v.optional(v.string()),
+    // Spec 018: the study day the deal started on, so a session that closes itself credits its big one that day.
+    dayKey: v.optional(v.string()),
   })
     .index("by_userId_and_status", ["userId", "status"])
     .index("by_taskId", ["taskId"])
@@ -206,6 +209,7 @@ export default defineSchema({
     userId: v.id("users"),
     dayKey: v.string(), // local day, from the client
     items: v.array(nightItem),
+    from: v.optional(v.number()), // spec 018: "Starting around", minutes from the study day's midnight
     taken: v.number(), // sittings started so far
     printedAt: v.number(),
   })

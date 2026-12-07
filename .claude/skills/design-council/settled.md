@@ -27,31 +27,34 @@ without asking Chris first.
 ## The deal
 
 - The deal is a sentence on a paper ticket: "10 min of Reels, then 8 min of BIO 180 ch. 7." The words you can change are
-  underlined. It is not a form and not a list of line items (tried and rejected).
+  underlined. The ticket is not a form.
 - Anything that commits you is a stamp (DEAL, Start reading, Save pieces). Declining is a paper button. A link is the
   quiet way out.
 - A deal is one sitting and ends on the done sheet (spec 010).
-- Tonight is the same sentence carried on, on the same ticket (spec 017, Chris, Nov 13): "After that, 45 min of Orgo
-  problem set 4 and 20 min of BIO 180 ch. 7. And you're done around 9:42pm." The words "you're done" are underlined:
-  that is where one thing or six are added. There is no second ticket and no Print. DEAL is the only stamp on home.
-- Pressing any name opens the same field everywhere. Taking one out is "Not tonight"; clearing the rest is "Just this
-  one"; a big one's jobs are "Pieces and days". The big-one lines and their Start stamps are gone from home.
-- Stop for now keeps your place in tonight.
-- The close is "And you're done", not "Then you're done" (Chris, Nov 14: a plain deal said "then" twice). A name's
-  field closes with "OK". Nothing typed or pasted past six things is dropped without the student seeing it.
+- The day is a sheet of rows under the ticket (spec 018, Chris, Dec 4: "more like a table"; this replaces spec 017's
+  "After that, … And you're done." sentence and "not a list of line items" for the day, never for the ticket). A row is
+  a pencilled time, a name, a length and "Not today". Table only: no hours grid, no Day column. The ticket holds one
+  row; pressing a row puts it on the ticket, and planning never starts a session. DEAL is the only stamp on home.
+- The open row at the end of the sheet is the one place things are added ("What's first?" / "And then…"), with
+  yesterday's leftovers ("From Thursday, …") and the open big ones under it. No second way in.
+- Pressing the ticket's name opens the same field everywhere. Taking a row out is "Not today"; a big one's jobs are
+  "Pieces and days". Nothing seats itself on the ticket: no "It's still here."
+- Stopping is never a mark against you (Chris, Dec 4): Time's up offers "Stop for now", the tape and ledger never say
+  "Stopped", a stopped sitting reads like any other ("41 min of focus"), and one with no focus isn't printed. A session
+  nobody closed closes itself 30 min after its time is up.
+- A name's field closes with "OK". Nothing typed or pasted past six things is dropped without the student seeing it.
 - "Needs more than one sitting?" is a quiet line under the ticket, not on it. The clock answers in words, with no small wheel.
 - The screen stays on during every focus block; there is no switch.
 
 ## The desk (spec 014, Chris, Nov 11)
 
-- On a desk (820 px and up) there are three objects: the ticket, the tape on the right (only what has printed), and
-  while tonight holds more than the ticket the roll along the front edge, tonight to scale. The roll never shows a
-  total or a finishing time for names nobody chose, and never covers a control. The finishing time is said once: by
-  the ticket at home, by the roll while a block runs (Chris, Nov 14). The phone layout is separate.
-- While a block runs on a desk, the name sits beside the dial and the roll lies under both. The dial is still alone:
-  no card, no stamp, no label.
-- The roll shows clock hours under it; tonight's lengths can be dragged along it to reorder them.
-- A list pasted into tonight's line (one per line) becomes its items.
+- On a desk (820 px and up) the broad ticket sits at the top of the stage with the day sheet under it, and the tape on
+  the right (only what has printed). The roll is gone (spec 018): the sheet's time column does its job. The finishing
+  time is said once, by the sheet's foot ("Done around").
+- While a block runs on a desk, the name sits beside the dial and the rest of the day lies under both. The dial is
+  still alone: no card, no stamp, no label.
+- On a desk a row's grip drags it to a new place.
+- A list pasted into the open row (one per line) becomes rows.
 - The sign-in page has no staged first look: nothing animates until the visitor presses something.
 
 ## Choosing time

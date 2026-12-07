@@ -1,7 +1,7 @@
 // Spec 012 "Tonight in a line": one sentence of assignments, each a size and a name, printed as sittings.
 import { describe, expect, it } from "vitest";
 import {
-  NIGHT_MAX_ITEMS, NIGHT_SIZES, applyBonus, buildSession, nightFit, nightProblem, nightRound, nightSizeOk, parseNightItem, sittingsOf,
+  NIGHT_LAST_MIN, NIGHT_MAX_ITEMS, NIGHT_SIZES, applyBonus, buildSession, nightFit, nightProblem, pencilTimes, nightRound, nightSizeOk, parseNightItem, sittingsOf,
   type KnownName, type NightItem,
 } from "../src";
 
@@ -132,5 +132,59 @@ describe("nightProblem", () => {
     for (const minutes of [5, 8, 12, 15, 20, 30, 45, 60]) expect(nightProblem({ items: [{ ...items[0], sittings: 1, minutes }] })).toBeNull();
     expect(nightProblem({ items: [{ ...items[0], sittings: 1, minutes: 25 }] })).not.toBeNull();
     expect(nightProblem({ items: [{ ...items[0], sittings: 2, minutes: 60 }] })).not.toBeNull();
+  });
+});
+
+describe("pencilTimes (spec 018)", () => {
+  const row = (minutes: number, at?: number, sittings = 1) => ({ sittings, minutes, ...(at === undefined ? {} : { at }) });
+
+  it("flows from the start with the break between rounds after each row", () => {
+    const r = pencilTimes([row(45), row(20), row(30)], 1140);
+    expect(r.rows.map((x) => x.at)).toEqual([1140, 1196, 1221]);
+    expect(r.rows.map((x) => x.breakMin)).toEqual([0, 11, 5]);
+    expect(r.rows.every((x) => !x.pinned && x.freeMin === 0)).toBe(true);
+    expect(r.endMin).toBe(1251);
+  });
+
+  it("rounds the start up to 5 minutes", () => {
+    expect(pencilTimes([row(20)], 1143).rows[0].at).toBe(1145);
+  });
+
+  it("a row of several sittings lasts them and the breaks between them", () => {
+    const r = pencilTimes([row(30, undefined, 2), row(20)], 1140);
+    expect(r.rows[1].at).toBe(1140 + 30 + 8 + 30 + 8);
+  });
+
+  it("a later pin leaves free time before the row, and the rows after flow from it", () => {
+    const r = pencilTimes([row(45), row(20), row(30, 1260), row(15)], 1140);
+    expect(r.rows[2]).toEqual({ at: 1260, pinned: true, breakMin: 5, freeMin: 39 });
+    expect(r.rows[3].at).toBe(1260 + 30 + 8);
+  });
+
+  it("a pin earlier than the row can start is kept, and the row starts when it can", () => {
+    const r = pencilTimes([row(45), row(20, 1150), row(15)], 1140);
+    expect(r.rows[1]).toEqual({ at: 1150, pinned: true, breakMin: 11, freeMin: 0 });
+    expect(r.rows[2].at).toBe(1196 + 20 + 5);
+  });
+
+  it("goes past midnight", () => {
+    const r = pencilTimes([row(45), row(45)], 1410);
+    expect(r.rows[1].at).toBe(1410 + 45 + 11);
+    expect(r.endMin).toBeGreaterThan(1440);
+  });
+
+  it("an empty sheet ends where it starts", () => {
+    expect(pencilTimes([], 1140)).toEqual({ rows: [], endMin: 1140 });
+  });
+});
+
+describe("nightProblem with times (spec 018)", () => {
+  const it1 = { title: "History paper", sittings: 1, minutes: 45 };
+  it("takes whole minutes from midnight to 4am the next morning", () => {
+    expect(NIGHT_LAST_MIN).toBe(1680);
+    expect(nightProblem({ items: [{ ...it1, at: 0 }], from: 1680 })).toBeNull();
+    expect(nightProblem({ items: [{ ...it1, at: 1681 }] })).not.toBeNull();
+    expect(nightProblem({ items: [{ ...it1, at: 600.5 }] })).not.toBeNull();
+    expect(nightProblem({ items: [it1], from: -5 })).not.toBeNull();
   });
 });
